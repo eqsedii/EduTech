@@ -63,7 +63,7 @@ function totals(){var t=0,u=0,n=0;cart.forEach(function(x){n+=x.qty;if(x.price)t
 function ui(){var T=totals();cc.textContent=T.n;cc.classList.toggle('on',T.n>0);
  if(!cart.length){ci.innerHTML='<div class="empty"><b>\uD83D\uDED2</b>Your cart is empty.<br>Add a product to get started.</div>';cf.classList.add('off');return}
  cf.classList.remove('off');
- ci.innerHTML=cart.map(function(x){return '<div class="ci2" data-id="'+x.id+'"><img src="'+x.img+'" alt=""><div><h4>'+esc(x.name)+'</h4><small>'+(x.price?fm(x.price)+' each':'Price on request')+'</small><br><div class="qty"><button type="button" data-a="-">&minus;</button><b>'+x.qty+'</b><button type="button" data-a="+">+</button></div></div><button class="rm" data-a="x" aria-label="Remove">&times;</button></div>'}).join('');
+ ci.innerHTML=cart.map(function(x){return '<div class="ci2" data-id="'+x.id+'"><img src="'+x.img+'" alt=""><div><h4>'+esc(x.name)+'</h4><small>'+(x.price?fm(x.price)+' each':'')+'</small><br><div class="qty"><button type="button" data-a="-">&minus;</button><b>'+x.qty+'</b><button type="button" data-a="+">+</button></div></div><button class="rm" data-a="x" aria-label="Remove">&times;</button></div>'}).join('');
  ct.innerHTML='<span>'+(T.t?'Total: '+fm(T.t):'Total: to be confirmed')+'</span>'+(T.u&&T.t?'<small>+ '+T.u+' item'+(T.u>1?'s':'')+' priced on request</small>':(T.t?'':'<small>We will confirm prices on WhatsApp.</small>'))}
 function openC(){cartEl.classList.add('on');cov.classList.add('on');document.body.style.overflow='hidden'}
 function closeC(){cartEl.classList.remove('on');cov.classList.remove('on');document.body.style.overflow=''}
@@ -76,17 +76,11 @@ cf.addEventListener('submit',function(e){e.preventDefault();var d=new FormData(c
  closeC();showL(1700,function(){cart=[];sv();location.href='https://wa.me/254790279391?text='+encodeURIComponent(m)})});
 // add buttons on cards
 document.addEventListener('click',function(e){var a=e.target.closest('.pr .add');if(a){add(pdata(a.closest('.pr')),1)}});
-// product modal
-var pm=$('#pm'),cur=null,pq=1;
-function openP(c){cur=pdata(c);pq=1;$('#pm-i').src=cur.img;$('#pm-i').alt=cur.name;$('#pm-c').textContent=cur.cat;$('#pm-n').textContent=cur.name;
- $('#pm-d').textContent=cur.cap+' Available from our Ruiru shop, with delivery, installation and servicing across Kenya. Message us for sizing advice.';
- $('#pm-p').textContent=cur.price?fm(cur.price):'Call for price';$('#pm-q').textContent=1;
- $('#pm-wa').href='https://wa.me/254790279391?text='+encodeURIComponent('Hello Edutech Aqua, I am interested in: '+cur.name+'. Please share price and availability.');pm.classList.add('on');document.body.style.overflow='hidden'}
-function closeP(){pm.classList.remove('on');document.body.style.overflow=''}
-document.addEventListener('click',function(e){var o=e.target.closest('[data-open]');if(o){openP(o.closest('.pr'));return}
- if(pm.classList.contains('on')){if(e.target===pm||e.target.id==='pm-x')closeP();var q=e.target.closest('[data-q]');if(q){pq=Math.max(1,pq+ +q.dataset.q);$('#pm-q').textContent=pq}}});
-$('#pm-add').onclick=function(){add(cur,pq);closeP();setTimeout(openC,350)};
-addEventListener('keydown',function(e){if(e.key==='Escape'){closeP();closeC()}});
+// product detail page
+var pd=$('.pdt');if(pd){var dq=1,dqe=$('#d-q');
+ $('#d-m').onclick=function(){dq=Math.max(1,dq-1);dqe.textContent=dq};$('#d-p').onclick=function(){dq++;dqe.textContent=dq};
+ $('#d-add').onclick=function(){add({id:pd.dataset.id,name:pd.dataset.nm,price:pd.dataset.price?+pd.dataset.price:0,img:pd.dataset.img},dq);setTimeout(openC,350)}}
+addEventListener('keydown',function(e){if(e.key==='Escape'){closeC()}});
 ui();
 var y=$('#yr');if(y)y.textContent=new Date().getFullYear();
 })();

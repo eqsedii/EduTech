@@ -8,46 +8,18 @@ FB = "https://www.facebook.com/share/1EASdMwWGu/"
 MAP_SHORT = "https://maps.app.goo.gl/kMAxKdYCXJrP4BzM8"
 NAME = "EDUTECH AQUA TECHNICAL SERVICES"
 
-CATS = ["RO Plants","Vending & ATMs","Refill Stations","Filters & Membranes","Pumps & Dosing","UV & Sterilizers","Valves & Vessels","Chemicals & Accessories"]
-P = [
- ("p09","Compact RO Water Purification Plant","RO Plants","Blue FRP pre-treatment vessels, stainless control panel and storage tank in one neat system.",1),
- ("p29","Skid-Mounted RO Plant with Booster Pump","RO Plants","Frame-mounted reverse osmosis unit with flow meters, gauges and a multistage pump.",1),
- ("p34","Stainless Steel RO System","RO Plants","Twin-panel stainless system with vertical multistage pump and filter housings.",0),
- ("p13","Industrial RO Plant, Blue Membrane Housings","RO Plants","High-capacity reverse osmosis train for factories, schools and estates.",1),
- ("p00","Multi-Membrane Industrial RO Unit","RO Plants","Multiple membrane vessels for large daily output and low running cost.",0),
- ("p08","Commercial RO Treatment Line","RO Plants","Complete treatment line with pressure gauges and PVC process piping.",0),
- ("p02","Stainless Panel RO System","RO Plants","Robust RO skid with clear flow indicators, built for daily commercial use.",0),
- ("p33","Softener + RO Combination System","RO Plants","Twin softener tanks feeding a stainless RO skid for hard-water areas.",0),
- ("p01","Twin FRP Softener RO Plant","RO Plants","Installed twin-vessel plant with RO stage and plumbing finished on site.",0),
- ("p05","Large-Scale Water Treatment Installation","RO Plants","Complete plant room install: vessels, RO skid and stainless storage tank.",0),
- ("p04","Outdoor Treatment Skid","RO Plants","Weather-ready filtration skid suited to borehole and municipal water.",0),
- ("p12","Packaged Borehole Treatment Plant","RO Plants","Compact green-vessel plant with pump and filtration for borehole water.",0),
- ("p03","Milk / Water ATM Dispenser","Vending & ATMs","Self-service vending ATM with a bright, branded cabinet. Ideal for fresh milk or water.",1),
- ("p18","Fresh Milk ATM, Front View","Vending & ATMs","Standalone fresh milk vending unit ready for dairy cooperatives and shops.",0),
- ("p19","Fresh Milk ATM, Side View","Vending & ATMs","Weather-tough cabinet designed for outdoor roadside and market sites.",0),
- ("p20","Purified Drinking Water Station","Refill Stations","Branded purified water station with dispensing taps and a clean tiled counter.",1),
- ("p31","Water Refill Station Sink Unit","Refill Stations","Stainless sink-top refill station with branded signage and drainage.",0),
- ("p35","Water Refill Station Counter","Refill Stations","Full counter-style refill outlet for 20L bottles, ready to trade.",0),
- ("p28","Refill Rack with Filtration","Refill Stations","Mini refill system with blue filter housings and a bottle rack.",0),
- ("p10","PP Sediment Filter Cartridges","Filters & Membranes","Spun polypropylene cartridges that trap sand, rust and suspended particles.",0),
- ("p14","Cartridge Filters (Box)","Filters & Membranes","Boxed replacement cartridges for fast, clean servicing.",0),
- ("p22","Vontron RO Membranes","Filters & Membranes","High-rejection 4040 reverse osmosis membranes for industrial plants.",1),
- ("p15","Filter Housing Heads","Filters & Membranes","Replacement caps and heads for cartridge housings.",0),
- ("p17","Filter Housing Cap","Filters & Membranes","Spare white housing cap for standard big-blue filter housings.",0),
- ("p11","Electromagnetic Dosing Pump","Pumps & Dosing","Accurate metering pump for chlorine, antiscalant and other chemical dosing.",0),
- ("p16","Dosing Pump with Control Head","Pumps & Dosing","Adjustable stroke dosing pump for continuous water treatment.",0),
- ("p23","Stainless UV Sterilizer","UV & Sterilizers","Stainless steel UV unit that destroys bacteria and viruses without chemicals.",1),
- ("p30","UV Sterilizer with Power Supply","UV & Sterilizers","Long-life UV lamp assembly with ballast, ready for plug-in installation.",0),
- ("p25","FRP Pressure Vessels","Valves & Vessels","Fibreglass softener and filter tanks in a range of sizes.",0),
- ("p24","Manual Control Valve","Valves & Vessels","Heavy-duty multiport manual valve for backwash and service cycles.",0),
- ("p26","Softener Control Valves","Valves & Vessels","Pair of control valves with levers for softeners and sand filters.",0),
- ("p27","Multiport Valve","Valves & Vessels","Industrial multiport valve with hand wheel for filter vessels.",0),
- ("p36","Valves, Fittings & Hose Set","Valves & Vessels","Assorted valves, fittings and flexible hose for plant installation.",0),
- ("p06","Antiscalant Chemical","Chemicals & Accessories","Antiscalant that protects RO membranes from scale and extends their life.",0),
- ("p21","Pressure Gauge","Chemicals & Accessories","Glycerine-ready pressure gauge for inlet and outlet monitoring.",0),
- ("p32","Handheld Inkjet Coding Printer","Chemicals & Accessories","Portable printer for batch codes and dates on bottles and packaging.",0),
-]
-products=[{"id":i+1,"name":n,"category":c,"caption":cap,"price":None,"image":f"media/{im}.jpg","featured":bool(f),"inStock":True} for i,(im,n,c,cap,f) in enumerate(P)]
+import pdata
+CATS=pdata.CATS
+def _spec(e): return e
+products=[]
+for i,(slug,n,c,cap,im,f,ex) in enumerate(pdata.PRODUCTS):
+    ex=dict(ex)
+    if not ex.get("desc"):
+        ex["desc"]=[pdata.SPARE_DESC.get(c,cap)]
+    products.append({"id":i+1,"slug":slug,"name":n,"category":c,"caption":cap,"price":None,
+      "image":f"media/{im}.jpg" if im else "media/placeholder.svg","placeholder":im is None,"featured":bool(f),"inStock":True,
+      "description":ex["desc"],"features":ex.get("features",[]),"specs":[list(x) for x in ex.get("specs",[])],
+      "applications":ex.get("use",[]),"stages":ex.get("stages") or [],"included":ex.get("included",[]),"variants":[list(x) for x in ex.get("variants",[])]})
 json.dump({"categories":CATS,"products":products},open("products.json","w"),indent=1)
 
 # ---------- icons ----------
@@ -115,7 +87,7 @@ def footer():
 <div><img class="flogo" src="media/logo.png" alt="Edutech Aqua Technical Services logo" loading="lazy"><p>Your trusted partner for water purification plants, vending machines, refill stations and spare parts across Kenya.</p>
 <a class="fb btn-plain" href="{FB}" rel="noopener" aria-label="Follow Edutech Aqua on Facebook">{FB_SVG}<span>Follow us</span></a></div>
 <div><h4>Explore</h4>{fl}<a href="shop">Spare Parts &amp; Machines</a></div>
-<div><h4>Services</h4><a href="services">RO Plant Installation</a><a href="services">Water Vending Machines</a><a href="services">Refill Stations</a><a href="services">Servicing &amp; Repairs</a></div>
+<div><h4>Services</h4><a href="services#reverse-osmosis-plants">RO Plants</a><a href="services#milk-vending-dairy-processing">Milk &amp; Dairy Equipment</a><a href="services#cooking-oil-atms">Cooking Oil ATMs</a><a href="services#stainless-steel-fabrication">Stainless Fabrication</a><a href="services#ro-repair-maintenance">Servicing &amp; Repairs</a></div>
 <div><h4>Contact</h4>
 <a href="tel:+254790279391">{I["phone"]}{PHONE1}</a><a href="tel:+254790902213">{I["phone"]}{PHONE2}</a>
 <a href="mailto:{EMAIL}">{I["mail"]}{EMAIL}</a>
@@ -129,7 +101,6 @@ def footer():
 <aside id="cart" aria-label="Shopping cart"><div class="ch"><h3>🛒 Your cart</h3><button id="cx" aria-label="Close cart">&times;</button></div>
 <div id="citems"></div>
 <form id="cform"><div id="ctot"></div><input name="n" placeholder="Your name" required autocomplete="name"><input name="p" type="tel" placeholder="Phone number e.g. 0712345678" required autocomplete="tel" inputmode="tel"><input name="l" placeholder="Location / notes (optional)"><button class="btn btn-wa" type="submit">{WA_SVG}Order on WhatsApp</button><small>You will be taken to WhatsApp with your order ready to send.</small></form></aside>
-<div id="pm" role="dialog" aria-modal="true"><div class="pm-box"><button id="pm-x" aria-label="Close">&times;</button><div class="pm-img"><img id="pm-i" alt=""></div><div class="pm-b"><span class="tag2" id="pm-c"></span><h3 id="pm-n"></h3><p id="pm-d"></p><div class="pm-price" id="pm-p"></div><div class="qty"><button type="button" data-q="-1">&minus;</button><b id="pm-q">1</b><button type="button" data-q="1">+</button></div><div class="pm-btns"><button class="btn btn-primary" id="pm-add" type="button">🛒 Add to cart</button><a class="btn btn-wa" id="pm-wa" href="#">{WA_SVG}Enquire</a></div></div></div></div>
 <div id="toast"></div>
 <canvas id="fx" aria-hidden="true"></canvas>
 <script src="app.js" defer></script></body></html>'''
@@ -138,12 +109,13 @@ def local_ld():
     return '<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@type":"LocalBusiness","name":NAME.title(),"description":"Water purification plants, reverse osmosis systems, water and milk vending machines, refill stations and spare parts.","url":DOMAIN+"/","telephone":"+254790279391","email":EMAIL,"image":DOMAIN+"/media/hero.jpg","logo":DOMAIN+"/media/logo.png","openingHours":"Mo-Su 00:00-23:59","address":{"@type":"PostalAddress","streetAddress":"Kihunguro Shell Petrol Station","addressLocality":"Ruiru","addressCountry":"KE"},"sameAs":[FB]})+'</script>'
 
 def card(p):
-    price = f'KES {p["price"]:,}' if p["price"] else "Call for price"
+    price = f'<div class="price">KES {p["price"]:,}</div>' if p["price"] else ""
     e=html.escape
-    return f'''<article class="card pr" data-id="{p["id"]}" data-nm="{e(p["name"])}" data-price="{p["price"] or ""}" data-img="{p["image"]}" data-cat="{e(p["category"])}" data-cap="{e(p["caption"])}" data-name="{e((p["name"]+" "+p["caption"]).lower())}">
-<button class="pimg" data-open aria-label="View {e(p["name"])}"><img src="{p["image"]}" alt="{e(p["name"])} - Edutech Aqua" loading="lazy" width="640" height="480"><span class="tag">{e(p["category"])}</span></button>
-<div class="pb"><h3 data-open>{e(p["name"])}</h3><p>{e(p["caption"])}</p>
-<div class="price">{price}</div><button class="btn btn-primary add" type="button">🛒 Add to cart</button></div></article>'''
+    href=f'product-{p["slug"]}'
+    return f'''<article class="card pr" data-id="{p["id"]}" data-nm="{e(p["name"])}" data-price="{p["price"] or ""}" data-img="{p["image"]}" data-cat="{e(p["category"])}" data-cap="{e(p["caption"])}" data-name="{e((p["name"]+" "+p["caption"]+" "+p["category"]).lower())}">
+<a class="pimg" href="{href}" aria-label="View {e(p["name"])}"><img src="{p["image"]}" alt="{e(p["name"])} - Edutech Aqua" loading="lazy" width="640" height="480"><span class="tag">{e(p["category"])}</span></a>
+<div class="pb"><h3><a href="{href}">{e(p["name"])}</a></h3><p>{e(p["caption"])}</p>
+{price}<div class="pbtns"><a class="btn btn-outline view" href="{href}">View details</a><button class="btn btn-primary add" type="button">🛒 Add</button></div></div></article>'''
 
 def cta():
     return f'''<section class="cta"><div class="wrap rv"><h2>Ready for clean, safe water?</h2><p>Talk to our technicians today. Quotes are free and we are open 24 hours.</p>
@@ -152,17 +124,42 @@ def cta():
 def hero_small(h,sub):
     return f'<section class="phero"><div class="wrap"><h1>{h}</h1><p>{sub}</p></div><svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none"><path d="M0 30C240 70 480 -10 720 30s480 40 720 0V60H0z"/></svg></section>'
 
-SERV=[("drop","Reverse Osmosis Plants","Design, supply and installation of RO plants for homes, schools, hospitals, factories and bottling businesses, sized to your daily demand."),
-("cog","Water Softening & Filtration","Sand, carbon and softener vessels with automatic or manual valves to remove hardness, iron, chlorine, taste and odour."),
-("store","Water & Milk Vending Machines","Self-service ATMs for purified water and fresh milk. Low labour, hygienic and profitable for a growing neighbourhood business."),
-("flask","Refill Stations","Turnkey refill outlets complete with counter, sinks, branding, purification and dispensing, ready to open for business."),
-("shield","UV Sterilisation & Dosing","Chemical-free UV disinfection plus accurate dosing pumps for chlorine and antiscalant."),
-("wrench","Servicing & Repairs","Membrane and cartridge replacement, backwashing, pump repair and routine maintenance so your plant never goes down."),
-("cart","Spare Parts Supply","Membranes, cartridges, valves, gauges, dosing pumps, UV lamps and chemicals available over the counter or delivered."),
-("truck","Delivery & Site Support","We move equipment to your site, commission it and train your staff to operate it with confidence.")]
+SERV=[
+("drop","reverse-osmosis-plants","Reverse Osmosis & Water Purification","Supply, design and installation of RO and other water treatment systems for homes, schools, hospitals, factories and bottling businesses.",
+ ["Systems for borehole, dam, river, well, lake and municipal water","Multi-stage treatment: sediment, sand, carbon, cartridge, membrane and UV","Capacities from 150 up to 3,000 litres per hour","Options for low and high TDS water","Water test and capacity assessment before we recommend a configuration","Installation and commissioning support"],"RO Plants"),
+("cog","water-softening-filtration","Water Softening & Filtration","Sand, carbon and softener vessels with automatic or manual valves to remove hardness, iron, chlorine, taste and odour.",
+ ["Softener and multimedia filter vessels","Manual and automatic control valves","Pre-treatment that protects RO membranes","Hard-water and iron solutions"],"Valves & Vessels"),
+("store","water-refill-stations","Water Vending & Refill Stations","Turnkey refill outlets and self-service water ATMs: cabinet, open-cabinet, table-top and single- or double-tap stations.",
+ ["Cabinet, open-cabinet, table-top and table-type stations","Single-tap and double-tap options","Table-top stations with washing sink","Counter, branding, purification and dispensing, ready to trade","Business packages for new entrepreneurs"],"Refill Stations"),
+("flask","milk-vending-dairy-processing","Milk Vending & Dairy Processing","Milk ATMs and dispensers for dairy retail, plus chillers, cooling tanks and pasteurizers for processing.",
+ ["Milk ATMs from 50 to 150 litres, plus wall-mounted units","Food-grade stainless steel tanks and bodies","Self-cleaning systems and sales record keeping","Milk chillers and cooling tanks in different capacities","Pasteurizers with electric, gas or steam heating","Customisation to your needs"],"Vending & ATMs"),
+("cart","cooking-oil-atms","Cooking Oil ATM Solutions","Cooking oil (salad oil) vending machines, including Mama Pima style dispensers, in 20, 40, 50 and 100-litre capacities.",
+ ["20, 40, 50 and 100-litre tanks","Stainless steel option","Sell oil by the litre with less wastage","Low start-up cost for shops and kiosks"],"Cooking Oil ATMs"),
+("truck","kerosene-atms","Kerosene ATMs","Measured kerosene vending and dispensing machines for fuel retailers and village shops.",
+ ["Measured self-service dispensing","Less spillage and wastage","Durable build for daily use"],"Vending & ATMs"),
+("shield","uv-sterilisation-dosing","UV Sterilisation & Dosing","Chemical-free UV disinfection plus accurate dosing pumps for chlorine and antiscalant.",
+ ["Stainless UV sterilizers with long-life lamps","Electromagnetic dosing pumps","Antiscalant and pH conditioning","Final disinfection for drinking water"],"UV & Sterilizers"),
+("wrench","ro-repair-maintenance","RO Repair & Maintenance","Professional repair, servicing and maintenance for RO and water treatment plants so your plant never goes down.",
+ ["Diagnosing performance problems, leaks and pressure faults","Membrane and cartridge replacement","Membrane cleaning and system sanitisation","Backwashing, pump repair and troubleshooting","Use of appropriate replacement parts","Routine maintenance schedules"],"Filters & Membranes"),
+("cart","spare-parts-supply","Spare Parts Supply","Membranes, cartridges, valves, gauges, dosing pumps, UV lamps and chemicals, available over the counter or delivered.",
+ ["Vontron RO membranes and cartridge filters","Valves, housings, fittings and hoses","Dosing pumps, UV lamps and chemicals","Availability of replacement filters and membranes"],"Filters & Membranes"),
+("cog","stainless-steel-fabrication","Stainless Steel Fabrication","Balcony railings, guard rails, handrails, transport tanks and other specialised stainless steel work.",
+ ["Balcony railings, guard rails and handrails","Custom stainless steel transport tanks","Baffle plates, valves and anti-corrosion treatment","Material grade, thickness and finish agreed with you"],"Stainless Steel Fabrication"),
+("wrench","customisation-engineering","Customisation & Specialised Engineering","We discuss your application, capacity and operating needs and tailor the equipment or fabrication to suit.",
+ ["Custom capacities and dimensions","Equipment adapted to your site","Automation and specialised solutions"],None),
+("truck","delivery-installation-support","Delivery, Installation & After-Sales Support","We move equipment to your site, commission it, train your staff and stay on hand afterwards.",
+ ["Countrywide delivery","Installation and commissioning","Staff training","Warranty and after-sales support","Confirm scope for your model when ordering"],None)]
 
 def svc_cards(n=None):
-    return "".join(f'<div class="card sv rv tilt"><div class="ico">{I[i]}</div><h3>{t}</h3><p>{d}</p></div>' for i,t,d in (SERV[:n] if n else SERV))
+    return "".join(f'<a class="card sv rv tilt svl" href="services#{sl}"><div class="ico">{I[i]}</div><h3>{t}</h3><p>{d}</p><span class="more">Learn more &rarr;</span></a>' for i,sl,t,d,b,c in (SERV[:n] if n else SERV))
+
+def svc_details():
+    out=""
+    for k,(i,sl,t,d,b,c) in enumerate(SERV):
+        lis="".join(f"<li>{x}</li>" for x in b)
+        link=f'<a class="btn btn-outline" href="shop#{html.escape(c)}">Browse related products</a>' if c else ""
+        out+=f'''<article class="sdet rv" id="{sl}"><div class="sd-ico"><div class="ico">{I[i]}</div></div><div class="sd-b"><h3>{t}</h3><p>{d}</p><ul class="ticks">{lis}</ul><div class="btns">{link}<a class="btn btn-wa" href="{wa("Hello Edutech Aqua, I would like to enquire about: "+t)}">{WA_SVG}Enquire</a></div></div></article>'''
+    return out
 
 FAQ=[("Do you install water purification plants outside Ruiru?","Yes. We are based in Ruiru but supply, deliver and install plants across Kenya. Call or WhatsApp us with your location for a quote."),
 ("How do I know which RO plant size I need?","Tell us your daily water use, source (borehole, tank or municipal) and budget. We will recommend the right capacity and pre-treatment."),
@@ -185,13 +182,13 @@ pages["index"]=head("Edutech Aqua Technical Services | Water Purification Plants
 <div class="btns"><a class="btn btn-primary" href="shop">{I["cart"]}Shop Products</a><a class="btn btn-wa" href="{wa("Hello Edutech Aqua, I would like a quote.")}">{WA_SVG}WhatsApp</a></div></div>
 <a class="scroll" href="#start" aria-label="Scroll down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 6 6 6-6"/><path d="m6 13 6 6 6-6"/></svg></a>
 <svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none"><path d="M0 30C240 70 480 -10 720 30s480 40 720 0V60H0z"/></svg></section>
-<div class="marq" id="start"><div>{"".join(f"<span>{I['drop']}{t}</span>" for t in ["Reverse Osmosis Plants","Water ATMs","Milk Vending","Refill Stations","UV Sterilisers","Dosing Pumps","Membranes & Filters","24/7 Support"]*2)}</div></div>
-<section class="sec"><div class="wrap"><div class="shead rv"><span class="eyebrow">What we do</span><h2>Complete water treatment solutions</h2><p>From the first water test to the last bolt, we design, supply, install and maintain systems that deliver clean, safe water every day.</p></div>
-<div class="grid g4">{svc_cards(4)}</div><p class="center rv"><a class="btn btn-outline" href="services">View all services</a></p></div></section>
-<section class="sec alt"><div class="wrap stats">
-<div class="stat rv"><b data-n="24">0</b><span>Hours open, every day</span></div><div class="stat rv"><b data-n="{len(products)}" data-s="+">0</b><span>Products in our shop</span></div><div class="stat rv"><b data-n="8">0</b><span>Product categories</span></div><div class="stat rv"><b data-n="100" data-s="%">0</b><span>Focus on clean water</span></div></div></section>
-<section class="sec"><div class="wrap"><div class="shead rv"><span class="eyebrow">Featured</span><h2>Popular machines &amp; parts</h2><p>A taste of what is in stock. Visit the shop for the full range.</p></div>
+<div class="marq" id="start"><div>{"".join(f"<span>{I['drop']}{t}</span>" for t in ["Reverse Osmosis Plants","Water ATMs","Milk Vending","Cooking Oil ATMs","Refill Stations","Dairy Processing","Stainless Fabrication","Membranes & Filters","24/7 Support"]*2)}</div></div>
+<section class="sec"><div class="wrap"><div class="shead rv"><span class="eyebrow">Featured</span><h2>Popular machines &amp; parts</h2><p>Tap any product to see its full details, features and specifications.</p></div>
 <div class="grid gp">{feat}</div><p class="center rv"><a class="btn btn-primary" href="shop">Browse the full shop</a></p></div></section>
+<section class="sec alt"><div class="wrap"><div class="shead rv"><span class="eyebrow">What we do</span><h2>Complete water treatment &amp; equipment solutions</h2><p>From the first water test to the last bolt, we design, supply, install and maintain water, milk, oil and stainless steel systems.</p></div>
+<div class="grid g4">{svc_cards(8)}</div><p class="center rv"><a class="btn btn-outline" href="services">View all services</a></p></div></section>
+<section class="sec"><div class="wrap stats">
+<div class="stat rv"><b data-n="24">0</b><span>Hours open, every day</span></div><div class="stat rv"><b data-n="{len(products)}" data-s="+">0</b><span>Products in our shop</span></div><div class="stat rv"><b data-n="{len(CATS)}">0</b><span>Product categories</span></div><div class="stat rv"><b data-n="100" data-s="%">0</b><span>Focus on clean water</span></div></div></section>
 <section class="sec alt"><div class="wrap two"><div class="rv"><span class="eyebrow">Why Edutech Aqua</span><h2>Built on skill, backed by service</h2>
 <ul class="ticks"><li>Hands-on technicians who build and install plants themselves</li><li>Genuine parts such as Vontron RO membranes and quality valves</li><li>Plants sized to your real daily demand, not guesswork</li><li>After-sales servicing and fast spare parts supply</li><li>Open 24 hours with quick replies on WhatsApp</li></ul><a class="btn btn-primary" href="about">About us</a></div>
 <div class="steps rv"><div><b>1</b><h4>Tell us your need</h4><p>Call or WhatsApp with your water source and daily use.</p></div><div><b>2</b><h4>Get a tailored quote</h4><p>We recommend the right plant and give a clear price.</p></div><div><b>3</b><h4>Install &amp; commission</h4><p>We deliver, set up, test and train your team.</p></div><div><b>4</b><h4>Ongoing support</h4><p>Servicing, repairs and spares whenever you need them.</p></div></div></div></section>
@@ -214,16 +211,17 @@ pages["about"]=head("About Us | Edutech Aqua Technical Services, Ruiru","Learn a
 '''+cta()+footer()
 
 # ---------- SERVICES ----------
-pages["services"]=head("Services | RO Plants, Water ATMs, Refill Stations & Servicing | Edutech Aqua","Reverse osmosis plant installation, water softening, water and milk vending machines, refill stations, UV sterilisation, servicing and spare parts in Ruiru, Kenya.","services")+header("services")+hero_small("Our Services","Everything you need for safe, reliable water")+f'''
-<section class="sec"><div class="wrap"><div class="grid g4">{svc_cards()}</div></div></section>
+pages["services"]=head("Services | RO Plants, Vending ATMs, Dairy Equipment, Fabrication & Servicing | Edutech Aqua","RO plants, water and milk vending machines, cooking oil and kerosene ATMs, refill stations, dairy processing, stainless steel fabrication, servicing and spare parts in Ruiru, Kenya.","services")+header("services")+hero_small("Our Services","Everything you need for safe, reliable water")+f'''
+<section class="sec"><div class="wrap"><div class="shead rv"><span class="eyebrow">Overview</span><h2>Everything we do</h2><p>Select a service to jump to the full details.</p></div><div class="grid g4">{svc_cards()}</div></div></section>
+<section class="sec alt"><div class="wrap sdets">{svc_details()}</div></section>
 <section class="sec alt"><div class="wrap two"><div class="rv imgs"><img src="media/p13.jpg" alt="Industrial RO plant" loading="lazy"><img src="media/p03.jpg" alt="Vending ATM" loading="lazy"></div>
-<div class="rv"><span class="eyebrow">Who we serve</span><h2>Solutions for every setting</h2><ul class="ticks"><li>Homes and apartments</li><li>Schools, colleges and hospitals</li><li>Bottled water and juice producers</li><li>Dairy cooperatives and milk sellers</li><li>Hotels, restaurants and offices</li><li>Entrepreneurs opening a refill station</li></ul><a class="btn btn-wa" href="{wa("Hello Edutech Aqua, I would like to discuss a water project.")}">{WA_SVG}Discuss your project</a></div></div></section>
+<div class="rv"><span class="eyebrow">Who we serve</span><h2>Solutions for every setting</h2><ul class="ticks"><li>Homes and apartments</li><li>Schools, colleges and hospitals</li><li>Bottled water and juice producers</li><li>Dairy cooperatives and milk sellers</li><li>Shops selling cooking oil or kerosene</li><li>Builders needing stainless steel railings</li><li>Hotels, restaurants and offices</li><li>Entrepreneurs opening a refill station</li></ul><a class="btn btn-wa" href="{wa("Hello Edutech Aqua, I would like to discuss a water project.")}">{WA_SVG}Discuss your project</a></div></div></section>
 '''+cta()+footer()
 
 # ---------- SHOP ----------
 chips='<button class="chip on" data-c="all">All</button>'+"".join(f'<button class="chip" data-c="{html.escape(c)}">{html.escape(c)}</button>' for c in CATS)
 ld='<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@type":"ItemList","itemListElement":[{"@type":"ListItem","position":p["id"],"item":{"@type":"Product","name":p["name"],"description":p["caption"],"image":DOMAIN+"/"+p["image"],"brand":{"@type":"Brand","name":"Edutech Aqua"}}} for p in products]})+'</script>'
-pages["shop"]=head("Shop Water Treatment Machines & Spare Parts | Edutech Aqua","Shop RO plants, milk and water vending machines, refill stations, membranes, filters, UV sterilisers, dosing pumps and valves. Order on WhatsApp.","shop",ld)+header("shop")+hero_small("Shop","Machines, parts and accessories. Tap Enquire to order on WhatsApp")+f'''
+pages["shop"]=head("Shop Water Treatment Machines & Spare Parts | Edutech Aqua","Shop RO plants, milk, water, cooking oil and kerosene ATMs, refill stations, dairy equipment, membranes, filters, UV sterilisers, dosing pumps and valves. Order on WhatsApp.","shop",ld)+header("shop")+hero_small("Shop","Machines, parts and accessories. Open any product for full details")+f'''
 <section class="sec"><div class="wrap"><div class="tools rv"><input id="q" type="search" placeholder="Search products..." aria-label="Search products"><div class="chips">{chips}</div></div>
 <p id="cnt" class="muted"></p><div class="grid gp" id="pgrid">{"".join(card(p) for p in products)}</div><p id="none" class="center muted" hidden>No products match. <a href="{wa("Hello Edutech Aqua, I am looking for a product that is not listed.")}">Ask us on WhatsApp</a>.</p></div></section>
 '''+cta()+footer()
@@ -237,17 +235,51 @@ pages["contact"]=head("Contact Us | Edutech Aqua Technical Services, Ruiru","Cal
 <a href="{MAP_SHORT}" class="card ci tilt">{I["pin"]}<span><b>Visit us</b>Ruiru, Kihunguro Shell Petrol Station</span></a>
 <div class="card ci">{I["clock"]}<span><b>Hours</b>Open 24 hours, every day</span></div></div></div>
 <form id="cf" class="card form rv"><h3>Send a quick message</h3><label>Your name<input name="n" required autocomplete="name"></label><label>Phone<input name="p" type="tel" autocomplete="tel"></label>
-<label>I am interested in<select name="s"><option>RO / Purification Plant</option><option>Water or Milk Vending Machine</option><option>Refill Station</option><option>Spare Parts</option><option>Servicing &amp; Repairs</option><option>Other</option></select></label>
+<label>I am interested in<select name="s"><option>RO / Purification Plant</option><option>Water or Milk Vending Machine</option><option>Cooking Oil or Kerosene ATM</option><option>Dairy Processing Equipment</option><option>Stainless Steel Fabrication</option><option>Refill Station</option><option>Spare Parts</option><option>Servicing &amp; Repairs</option><option>Other</option></select></label>
 <label>Message<textarea name="m" rows="4" required></textarea></label><button class="btn btn-wa" type="submit">{WA_SVG}Send via WhatsApp</button><small>Your message opens in WhatsApp so we can reply quickly.</small></form></div></section>
 <section class="sec alt"><div class="wrap"><div class="shead rv"><span class="eyebrow">Find us</span><h2>Ruiru, Kihunguro Shell Petrol Station</h2></div>
 <div class="map rv"><iframe title="Edutech Aqua location map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Kihunguro+Shell+Petrol+Station,+Ruiru,+Kenya&amp;z=16&amp;output=embed"></iframe></div>
 <p class="center rv"><a class="btn btn-primary" href="{MAP_SHORT}">{I["pin"]}Open in Google Maps</a></p></div></section>
 '''+footer()
 
+
+# ---------- PRODUCT PAGES ----------
+def pbul(items): return "".join(f"<li>{html.escape(x)}</li>" for x in items)
+def product_page(p):
+    e=html.escape
+    price=f'<div class="dprice">KES {p["price"]:,}</div>' if p["price"] else ""
+    desc="".join(f"<p>{e(x)}</p>" for x in p["description"])
+    secs=""
+    if p["features"]: secs+=f'<section class="dsec rv"><h2>Key features</h2><ul class="ticks cols">{pbul(p["features"])}</ul></section>'
+    if p["stages"]: secs+=f'<section class="dsec rv"><h2>Treatment stages</h2><p class="muted">Stages depend on your water source and configuration.</p><ul class="ticks cols">{pbul(p["stages"])}</ul></section>'
+    if p["variants"]: secs+='<section class="dsec rv"><h2>Available capacities</h2><div class="vtab">'+"".join(f"<div><b>{e(a)}</b><span>{e(b)}</span></div>" for a,b in p["variants"])+'</div><p class="muted">Final specification depends on capacity and configuration. Contact us to confirm.</p></section>'
+    if p["included"]: secs+=f'<section class="dsec rv"><h2>What is included</h2><ul class="ticks cols">{pbul(p["included"])}</ul></section>'
+    if p["specs"]: secs+='<section class="dsec rv"><h2>Specifications</h2><table class="stab">'+"".join(f"<tr><th>{e(a)}</th><td>{e(b)}</td></tr>" for a,b in p["specs"])+'</table></section>'
+    if p["applications"]: secs+=f'<section class="dsec rv"><h2>Ideal for</h2><ul class="ticks cols">{pbul(p["applications"])}</ul></section>'
+    sup="".join(f"<div class='card sv'><h3>{e(a)}</h3><p>{e(b)}</p></div>" for a,b in pdata.COMMON_SUPPORT)
+    secs+=f'<section class="dsec rv"><h2>Delivery, installation &amp; support</h2><div class="grid g4 sup">{sup}</div></section>'
+    secs+='<section class="dsec rv"><h2>Before you order</h2><ul class="ticks cols"><li>Confirm current price and stock for your model</li><li>Ask for dimensions, power requirements and output capacity</li><li>Confirm accessories, filters, pumps and fittings included</li><li>Ask whether a water test is needed to pick the right configuration</li><li>Confirm delivery, installation and commissioning scope</li><li>Confirm the warranty period and what it covers</li></ul></section>'
+    rel=[q for q in products if q["category"]==p["category"] and q["id"]!=p["id"]][:4]
+    relh=f'<section class="sec alt"><div class="wrap"><div class="shead rv"><span class="eyebrow">Related</span><h2>You may also like</h2></div><div class="grid gp">{"".join(card(q) for q in rel)}</div></div></section>' if rel else ""
+    note='<div class="phnote">Product photo coming soon</div>' if p["placeholder"] else ""
+    ld='<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@type":"Product","name":p["name"],"description":" ".join(p["description"]),"image":DOMAIN+"/"+p["image"],"category":p["category"],"brand":{"@type":"Brand","name":"Edutech Aqua"}})+'</script>'
+    msg=f"Hello Edutech Aqua, I am interested in: {p['name']}. Please share price and availability."
+    return head(p["name"]+" | Edutech Aqua Technical Services",p["caption"]+" Available from Edutech Aqua, Ruiru, Kenya.","product-"+p["slug"],ld)+header("shop")+f'''
+<section class="phero sm"><div class="wrap"><nav class="crumb" aria-label="Breadcrumb"><a href="./">Home</a> / <a href="shop">Shop</a> / <a href="shop#{e(p["category"])}">{e(p["category"])}</a></nav><h1>{e(p["name"])}</h1></div><svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none"><path d="M0 30C240 70 480 -10 720 30s480 40 720 0V60H0z"/></svg></section>
+<section class="sec dtop"><div class="wrap two top pdt" data-id="{p["id"]}" data-nm="{e(p["name"])}" data-price="{p["price"] or ""}" data-img="{p["image"]}">
+<div class="dimg rv"><button class="zoom" data-zoom="{p["image"]}" aria-label="Enlarge image"><img src="{p["image"]}" alt="{e(p["name"])} - Edutech Aqua" width="640" height="480"></button>{note}</div>
+<div class="rv"><span class="tag2">{e(p["category"])}</span><h2 class="dname">{e(p["name"])}</h2><p class="dcap">{e(p["caption"])}</p>{price}<div class="dsum">{desc}</div>
+<div class="qrow"><div class="qty"><button type="button" id="d-m">&minus;</button><b id="d-q">1</b><button type="button" id="d-p">+</button></div></div>
+<div class="pm-btns"><button class="btn btn-primary" id="d-add" type="button">🛒 Add to cart</button><a class="btn btn-wa" href="{wa(msg)}">{WA_SVG}Enquire on WhatsApp</a></div></div></div></section>
+<section class="sec"><div class="wrap narrow2">{secs}</div></section>
+{relh}'''+cta()+footer()
+
+for p in products: pages["product-"+p["slug"]]=product_page(p)
+
 pages["404"]=head("Page not found | Edutech Aqua","Page not found","404")+header("404")+f'<section class="sec"><div class="wrap center"><h1 class="big">404</h1><h2>This page ran dry</h2><p>The page you are looking for does not exist.</p><a class="btn btn-primary" href="./">Back home</a></div></section>'+footer()
 
 for k,v in pages.items(): open(f"{k}.html","w").write(v)
-urls=["","about","services","shop","contact"]
+urls=["","about","services","shop","contact"]+["product-"+p["slug"] for p in products]
 open("sitemap.xml","w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+"".join(f"<url><loc>{DOMAIN}/{u}</loc></url>\n" for u in urls)+"</urlset>")
 open("robots.txt","w").write(f"User-agent: *\nAllow: /\nDisallow: /admin\nSitemap: {DOMAIN}/sitemap.xml\n")
 open("vercel.json","w").write('{"cleanUrls":true,"trailingSlash":false}')

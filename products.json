@@ -3,6 +3,10 @@
   "RO Plants",
   "Vending & ATMs",
   "Refill Stations",
+  "Cooking Oil ATMs",
+  "Dairy Processing",
+  "Business Packages",
+  "Stainless Steel Fabrication",
   "Filters & Membranes",
   "Pumps & Dosing",
   "UV & Sterilizers",
@@ -12,363 +16,2883 @@
  "products": [
   {
    "id": 1,
+   "slug": "compact-ro-water-purification-plant",
    "name": "Compact RO Water Purification Plant",
    "category": "RO Plants",
    "caption": "Blue FRP pre-treatment vessels, stainless control panel and storage tank in one neat system.",
    "price": null,
    "image": "media/p09.jpg",
+   "placeholder": false,
    "featured": true,
-   "inStock": true
+   "inStock": true,
+   "description": [
+    "A complete reverse osmosis water treatment system built around your water source and daily demand. A compact plant with FRP pre-treatment vessels, a stainless control panel and a storage tank, ideal where space is limited.",
+    "Treatment can include sediment filtration, sand filtration, activated carbon filtration, cartridge filtration, membrane filtration and reverse osmosis and UV disinfection, configured to the water you actually have. Not every model has every feature or capacity. We recommend the right configuration after a water test and a capacity assessment."
+   ],
+   "features": [
+    "Multi-source treatment for borehole, dam, river, well and lake water",
+    "Options for low and high TDS water",
+    "Multi-stage filtration and treatment",
+    "Low power use, standard single-phase supply on applicable configurations",
+    "Low-noise operation",
+    "User-friendly operation",
+    "Warranty and after-sales service available"
+   ],
+   "specs": [
+    [
+     "Flow range",
+     "250 to 3,000 litres per hour, depending on model"
+    ],
+    [
+     "Technology",
+     "Multi-stage filtration with reverse osmosis"
+    ],
+    [
+     "Power",
+     "Single-phase on applicable configurations"
+    ],
+    [
+     "Water sources",
+     "Boreholes, dams, rivers, wells, lakes and other raw-water sources, with the correct treatment configuration."
+    ]
+   ],
+   "applications": [
+    "Water refilling businesses",
+    "Schools and institutions",
+    "Hospitals and clinics",
+    "Factories and bottling plants",
+    "Hotels, restaurants and estates",
+    "Homes and apartments"
+   ],
+   "stages": [
+    "Sediment filtration",
+    "Sand filtration",
+    "Activated carbon filtration",
+    "Cartridge filtration",
+    "Membrane filtration and reverse osmosis",
+    "UV sterilisation / disinfection",
+    "Antiscalant dosing, pH adjustment and other conditioning, depending on configuration"
+   ],
+   "included": [],
+   "variants": []
   },
   {
    "id": 2,
+   "slug": "skid-mounted-ro-plant-with-booster-pump",
    "name": "Skid-Mounted RO Plant with Booster Pump",
    "category": "RO Plants",
    "caption": "Frame-mounted reverse osmosis unit with flow meters, gauges and a multistage pump.",
    "price": null,
    "image": "media/p29.jpg",
+   "placeholder": false,
    "featured": true,
-   "inStock": true
+   "inStock": true,
+   "description": [
+    "A complete reverse osmosis water treatment system built around your water source and daily demand. A frame-mounted unit with flow meters, pressure gauges and a multistage booster pump for stable pressure.",
+    "Treatment can include sediment filtration, sand filtration, activated carbon filtration, cartridge filtration, membrane filtration and reverse osmosis and UV disinfection, configured to the water you actually have. Not every model has every feature or capacity. We recommend the right configuration after a water test and a capacity assessment."
+   ],
+   "features": [
+    "Multi-source treatment for borehole, dam, river, well and lake water",
+    "Options for low and high TDS water",
+    "Multi-stage filtration and treatment",
+    "Low power use, standard single-phase supply on applicable configurations",
+    "Low-noise operation",
+    "User-friendly operation",
+    "Warranty and after-sales service available"
+   ],
+   "specs": [
+    [
+     "Flow range",
+     "250 to 3,000 litres per hour, depending on model"
+    ],
+    [
+     "Technology",
+     "Multi-stage filtration with reverse osmosis"
+    ],
+    [
+     "Power",
+     "Single-phase on applicable configurations"
+    ],
+    [
+     "Water sources",
+     "Boreholes, dams, rivers, wells, lakes and other raw-water sources, with the correct treatment configuration."
+    ]
+   ],
+   "applications": [
+    "Water refilling businesses",
+    "Schools and institutions",
+    "Hospitals and clinics",
+    "Factories and bottling plants",
+    "Hotels, restaurants and estates",
+    "Homes and apartments"
+   ],
+   "stages": [
+    "Sediment filtration",
+    "Sand filtration",
+    "Activated carbon filtration",
+    "Cartridge filtration",
+    "Membrane filtration and reverse osmosis",
+    "UV sterilisation / disinfection",
+    "Antiscalant dosing, pH adjustment and other conditioning, depending on configuration"
+   ],
+   "included": [],
+   "variants": []
   },
   {
    "id": 3,
+   "slug": "stainless-steel-ro-system",
    "name": "Stainless Steel RO System",
    "category": "RO Plants",
    "caption": "Twin-panel stainless system with vertical multistage pump and filter housings.",
    "price": null,
    "image": "media/p34.jpg",
+   "placeholder": false,
    "featured": false,
-   "inStock": true
+   "inStock": true,
+   "description": [
+    "A complete reverse osmosis water treatment system built around your water source and daily demand. Stainless steel construction for long life and easy cleaning. Published capacities of our stainless purification systems run from 150 to 1,000 litres per hour.",
+    "Treatment can include sediment filtration, sand filtration, activated carbon filtration, cartridge filtration, membrane filtration and reverse osmosis and UV disinfection, configured to the water you actually have. Not every model has every feature or capacity. We recommend the right configuration after a water test and a capacity assessment."
+   ],
+   "features": [
+    "Multi-source treatment for borehole, dam, river, well and lake water",
+    "Options for low and high TDS water",
+    "Multi-stage filtration and treatment",
+    "Low power use, standard single-phase supply on applicable configurations",
+    "Low-noise operation",
+    "User-friendly operation",
+    "Warranty and after-sales service available"
+   ],
+   "specs": [
+    [
+     "Flow range",
+     "250 to 3,000 litres per hour, depending on model"
+    ],
+    [
+     "Technology",
+     "Multi-stage filtration with reverse osmosis"
+    ],
+    [
+     "Power",
+     "Single-phase on applicable configurations"
+    ],
+    [
+     "Water sources",
+     "Boreholes, dams, rivers, wells, lakes and other raw-water sources, with the correct treatment configuration."
+    ]
+   ],
+   "applications": [
+    "Water refilling businesses",
+    "Schools and institutions",
+    "Hospitals and clinics",
+    "Factories and bottling plants",
+    "Hotels, restaurants and estates",
+    "Homes and apartments"
+   ],
+   "stages": [
+    "Sediment filtration",
+    "Sand filtration",
+    "Activated carbon filtration",
+    "Cartridge filtration",
+    "Membrane filtration and reverse osmosis",
+    "UV sterilisation / disinfection",
+    "Antiscalant dosing, pH adjustment and other conditioning, depending on configuration"
+   ],
+   "included": [],
+   "variants": []
   },
   {
    "id": 4,
+   "slug": "industrial-ro-plant-blue-membrane-housings",
    "name": "Industrial RO Plant, Blue Membrane Housings",
    "category": "RO Plants",
    "caption": "High-capacity reverse osmosis train for factories, schools and estates.",
    "price": null,
    "image": "media/p13.jpg",
+   "placeholder": false,
    "featured": true,
-   "inStock": true
+   "inStock": true,
+   "description": [
+    "A complete reverse osmosis water treatment system built around your water source and daily demand. A high-capacity reverse osmosis train for factories, schools and estates.",
+    "Treatment can include sediment filtration, sand filtration, activated carbon filtration, cartridge filtration, membrane filtration and reverse osmosis and UV disinfection, configured to the water you actually have. Not every model has every feature or capacity. We recommend the right configuration after a water test and a capacity assessment."
+   ],
+   "features": [
+    "Multi-source treatment for borehole, dam, river, well and lake water",
+    "Options for low and high TDS water",
+    "Multi-stage filtration and treatment",
+    "Low power use, standard single-phase supply on applicable configurations",
+    "Low-noise operation",
+    "User-friendly operation",
+    "Warranty and after-sales service available"
+   ],
+   "specs": [
+    [
+     "Flow range",
+     "250 to 3,000 litres per hour, depending on model"
+    ],
+    [
+     "Technology",
+     "Multi-stage filtration with reverse osmosis"
+    ],
+    [
+     "Power",
+     "Single-phase on applicable configurations"
+    ],
+    [
+     "Water sources",
+     "Boreholes, dams, rivers, wells, lakes and other raw-water sources, with the correct treatment configuration."
+    ]
+   ],
+   "applications": [
+    "Water refilling businesses",
+    "Schools and institutions",
+    "Hospitals and clinics",
+    "Factories and bottling plants",
+    "Hotels, restaurants and estates",
+    "Homes and apartments"
+   ],
+   "stages": [
+    "Sediment filtration",
+    "Sand filtration",
+    "Activated carbon filtration",
+    "Cartridge filtration",
+    "Membrane filtration and reverse osmosis",
+    "UV sterilisation / disinfection",
+    "Antiscalant dosing, pH adjustment and other conditioning, depending on configuration"
+   ],
+   "included": [],
+   "variants": []
   },
   {
    "id": 5,
+   "slug": "multi-membrane-industrial-ro-unit",
    "name": "Multi-Membrane Industrial RO Unit",
    "category": "RO Plants",
    "caption": "Multiple membrane vessels for large daily output and low running cost.",
    "price": null,
    "image": "media/p00.jpg",
+   "placeholder": false,
    "featured": false,
-   "inStock": true
+   "inStock": true,
+   "description": [
+    "A complete reverse osmosis water treatment system built around your water source and daily demand. Multiple membrane vessels give large daily output at a low running cost per litre.",
+    "Treatment can include sediment filtration, sand filtration, activated carbon filtration, cartridge filtration, membrane filtration and reverse osmosis and UV disinfection, configured to the water you actually have. Not every model has every feature or capacity. We recommend the right configuration after a water test and a capacity assessment."
+   ],
+   "features": [
+    "Multi-source treatment for borehole, dam, river, well and lake water",
+    "Options for low and high TDS water",
+    "Multi-stage filtration and treatment",
+    "Low power use, standard single-phase supply on applicable configurations",
+    "Low-noise operation",
+    "User-friendly operation",
+    "Warranty and after-sales service available"
+   ],
+   "specs": [
+    [
+     "Flow range",
+     "250 to 3,000 litres per hour, depending on model"
+    ],
+    [
+     "Technology",
+     "Multi-stage filtration with reverse osmosis"
+    ],
+    [
+     "Power",
+     "Single-phase on applicable configurations"
+    ],
+    [
+     "Water sources",
+     "Boreholes, dams, rivers, wells, lakes and other raw-water sources, with the correct treatment configuration."
+    ]
+   ],
+   "applications": [
+    "Water refilling businesses",
+    "Schools and institutions",
+    "Hospitals and clinics",
+    "Factories and bottling plants",
+    "Hotels, restaurants and estates",
+    "Homes and apartments"
+   ],
+   "stages": [
+    "Sediment filtration",
+    "Sand filtration",
+    "Activated carbon filtration",
+    "Cartridge filtration",
+    "Membrane filtration and reverse osmosis",
+    "UV sterilisation / disinfection",
+    "Antiscalant dosing, pH adjustment and other conditioning, depending on configuration"
+   ],
+   "included": [],
+   "variants": []
   },
   {
    "id": 6,
+   "slug": "commercial-ro-treatment-line",
    "name": "Commercial RO Treatment Line",
    "category": "RO Plants",
    "caption": "Complete treatment line with pressure gauges and PVC process piping.",
    "price": null,
    "image": "media/p08.jpg",
+   "placeholder": false,
    "featured": false,
-   "inStock": true
+   "inStock": true,
+   "description": [
+    "A complete reverse osmosis water treatment system built around your water source and daily demand. A complete commercial treatment line with pressure gauges and PVC process piping.",
+    "Treatment can include sediment filtration, sand filtration, activated carbon filtration, cartridge filtration, membrane filtration and reverse osmosis and UV disinfection, configured to the water you actually have. Not every model has every feature or capacity. We recommend the right configuration after a water test and a capacity assessment."
+   ],
+   "features": [
+    "Multi-source treatment for borehole, dam, river, well and lake water",
+    "Options for low and high TDS water",
+    "Multi-stage filtration and treatment",
+    "Low power use, standard single-phase supply on applicable configurations",
+    "Low-noise operation",
+    "User-friendly operation",
+    "Warranty and after-sales service available"
+   ],
+   "specs": [
+    [
+     "Flow range",
+     "250 to 3,000 litres per hour, depending on model"
+    ],
+    [
+     "Technology",
+     "Multi-stage filtration with reverse osmosis"
+    ],
+    [
+     "Power",
+     "Single-phase on applicable configurations"
+    ],
+    [
+     "Water sources",
+     "Boreholes, dams, rivers, wells, lakes and other raw-water sources, with the correct treatment configuration."
+    ]
+   ],
+   "applications": [
+    "Water refilling businesses",
+    "Schools and institutions",
+    "Hospitals and clinics",
+    "Factories and bottling plants",
+    "Hotels, restaurants and estates",
+    "Homes and apartments"
+   ],
+   "stages": [
+    "Sediment filtration",
+    "Sand filtration",
+    "Activated carbon filtration",
+    "Cartridge filtration",
+    "Membrane filtration and reverse osmosis",
+    "UV sterilisation / disinfection",
+    "Antiscalant dosing, pH adjustment and other conditioning, depending on configuration"
+   ],
+   "included": [],
+   "variants": []
   },
   {
    "id": 7,
+   "slug": "stainless-panel-ro-system",
    "name": "Stainless Panel RO System",
    "category": "RO Plants",
    "caption": "Robust RO skid with clear flow indicators, built for daily commercial use.",
    "price": null,
    "image": "media/p02.jpg",
+   "placeholder": false,
    "featured": false,
-   "inStock": true
+   "inStock": true,
+   "description": [
+    "A complete reverse osmosis water treatment system built around your water source and daily demand. A robust skid with clear flow indicators, built for daily commercial use.",
+    "Treatment can include sediment filtration, sand filtration, activated carbon filtration, cartridge filtration, membrane filtration and reverse osmosis and UV disinfection, configured to the water you actually have. Not every model has every feature or capacity. We recommend the right configuration after a water test and a capacity assessment."
+   ],
+   "features": [
+    "Multi-source treatment for borehole, dam, river, well and lake water",
+    "Options for low and high TDS water",
+    "Multi-stage filtration and treatment",
+    "Low power use, standard single-phase supply on applicable configurations",
+    "Low-noise operation",
+    "User-friendly operation",
+    "Warranty and after-sales service available"
+   ],
+   "specs": [
+    [
+     "Flow range",
+     "250 to 3,000 litres per hour, depending on model"
+    ],
+    [
+     "Technology",
+     "Multi-stage filtration with reverse osmosis"
+    ],
+    [
+     "Power",
+     "Single-phase on applicable configurations"
+    ],
+    [
+     "Water sources",
+     "Boreholes, dams, rivers, wells, lakes and other raw-water sources, with the correct treatment configuration."
+    ]
+   ],
+   "applications": [
+    "Water refilling businesses",
+    "Schools and institutions",
+    "Hospitals and clinics",
+    "Factories and bottling plants",
+    "Hotels, restaurants and estates",
+    "Homes and apartments"
+   ],
+   "stages": [
+    "Sediment filtration",
+    "Sand filtration",
+    "Activated carbon filtration",
+    "Cartridge filtration",
+    "Membrane filtration and reverse osmosis",
+    "UV sterilisation / disinfection",
+    "Antiscalant dosing, pH adjustment and other conditioning, depending on configuration"
+   ],
+   "included": [],
+   "variants": []
   },
   {
    "id": 8,
+   "slug": "softener-ro-combination-system",
    "name": "Softener + RO Combination System",
    "category": "RO Plants",
    "caption": "Twin softener tanks feeding a stainless RO skid for hard-water areas.",
    "price": null,
    "image": "media/p33.jpg",
+   "placeholder": false,
    "featured": false,
-   "inStock": true
+   "inStock": true,
+   "description": [
+    "A complete reverse osmosis water treatment system built around your water source and daily demand. Twin softener tanks protect the membranes and treat hardness before the RO stage, ideal for hard-water areas.",
+    "Treatment can include sediment filtration, sand filtration, activated carbon filtration, cartridge filtration, membrane filtration and reverse osmosis and UV disinfection, configured to the water you actually have. Not every model has every feature or capacity. We recommend the right configuration after a water test and a capacity assessment."
+   ],
+   "features": [
+    "Multi-source treatment for borehole, dam, river, well and lake water",
+    "Options for low and high TDS water",
+    "Multi-stage filtration and treatment",
+    "Low power use, standard single-phase supply on applicable configurations",
+    "Low-noise operation",
+    "User-friendly operation",
+    "Warranty and after-sales service available"
+   ],
+   "specs": [
+    [
+     "Flow range",
+     "250 to 3,000 litres per hour, depending on model"
+    ],
+    [
+     "Technology",
+     "Multi-stage filtration with reverse osmosis"
+    ],
+    [
+     "Power",
+     "Single-phase on applicable configurations"
+    ],
+    [
+     "Water sources",
+     "Boreholes, dams, rivers, wells, lakes and other raw-water sources, with the correct treatment configuration."
+    ]
+   ],
+   "applications": [
+    "Water refilling businesses",
+    "Schools and institutions",
+    "Hospitals and clinics",
+    "Factories and bottling plants",
+    "Hotels, restaurants and estates",
+    "Homes and apartments"
+   ],
+   "stages": [
+    "Sediment filtration",
+    "Sand filtration",
+    "Activated carbon filtration",
+    "Cartridge filtration",
+    "Membrane filtration and reverse osmosis",
+    "UV sterilisation / disinfection",
+    "Antiscalant dosing, pH adjustment and other conditioning, depending on configuration"
+   ],
+   "included": [],
+   "variants": []
   },
   {
    "id": 9,
+   "slug": "twin-frp-softener-ro-plant",
    "name": "Twin FRP Softener RO Plant",
    "category": "RO Plants",
    "caption": "Installed twin-vessel plant with RO stage and plumbing finished on site.",
    "price": null,
    "image": "media/p01.jpg",
+   "placeholder": false,
    "featured": false,
-   "inStock": true
+   "inStock": true,
+   "description": [
+    "A complete reverse osmosis water treatment system built around your water source and daily demand. A twin-vessel plant with an RO stage, with plumbing finished on site.",
+    "Treatment can include sediment filtration, sand filtration, activated carbon filtration, cartridge filtration, membrane filtration and reverse osmosis and UV disinfection, configured to the water you actually have. Not every model has every feature or capacity. We recommend the right configuration after a water test and a capacity assessment."
+   ],
+   "features": [
+    "Multi-source treatment for borehole, dam, river, well and lake water",
+    "Options for low and high TDS water",
+    "Multi-stage filtration and treatment",
+    "Low power use, standard single-phase supply on applicable configurations",
+    "Low-noise operation",
+    "User-friendly operation",
+    "Warranty and after-sales service available"
+   ],
+   "specs": [
+    [
+     "Flow range",
+     "250 to 3,000 litres per hour, depending on model"
+    ],
+    [
+     "Technology",
+     "Multi-stage filtration with reverse osmosis"
+    ],
+    [
+     "Power",
+     "Single-phase on applicable configurations"
+    ],
+    [
+     "Water sources",
+     "Boreholes, dams, rivers, wells, lakes and other raw-water sources, with the correct treatment configuration."
+    ]
+   ],
+   "applications": [
+    "Water refilling businesses",
+    "Schools and institutions",
+    "Hospitals and clinics",
+    "Factories and bottling plants",
+    "Hotels, restaurants and estates",
+    "Homes and apartments"
+   ],
+   "stages": [
+    "Sediment filtration",
+    "Sand filtration",
+    "Activated carbon filtration",
+    "Cartridge filtration",
+    "Membrane filtration and reverse osmosis",
+    "UV sterilisation / disinfection",
+    "Antiscalant dosing, pH adjustment and other conditioning, depending on configuration"
+   ],
+   "included": [],
+   "variants": []
   },
   {
    "id": 10,
+   "slug": "large-scale-water-treatment-installation",
    "name": "Large-Scale Water Treatment Installation",
    "category": "RO Plants",
    "caption": "Complete plant room install: vessels, RO skid and stainless storage tank.",
    "price": null,
    "image": "media/p05.jpg",
+   "placeholder": false,
    "featured": false,
-   "inStock": true
+   "inStock": true,
+   "description": [
+    "A complete reverse osmosis water treatment system built around your water source and daily demand. A complete plant-room installation with vessels, RO skid and stainless storage tank.",
+    "Treatment can include sediment filtration, sand filtration, activated carbon filtration, cartridge filtration, membrane filtration and reverse osmosis and UV disinfection, configured to the water you actually have. Not every model has every feature or capacity. We recommend the right configuration after a water test and a capacity assessment."
+   ],
+   "features": [
+    "Multi-source treatment for borehole, dam, river, well and lake water",
+    "Options for low and high TDS water",
+    "Multi-stage filtration and treatment",
+    "Low power use, standard single-phase supply on applicable configurations",
+    "Low-noise operation",
+    "User-friendly operation",
+    "Warranty and after-sales service available"
+   ],
+   "specs": [
+    [
+     "Flow range",
+     "250 to 3,000 litres per hour, depending on model"
+    ],
+    [
+     "Technology",
+     "Multi-stage filtration with reverse osmosis"
+    ],
+    [
+     "Power",
+     "Single-phase on applicable configurations"
+    ],
+    [
+     "Water sources",
+     "Boreholes, dams, rivers, wells, lakes and other raw-water sources, with the correct treatment configuration."
+    ]
+   ],
+   "applications": [
+    "Water refilling businesses",
+    "Schools and institutions",
+    "Hospitals and clinics",
+    "Factories and bottling plants",
+    "Hotels, restaurants and estates",
+    "Homes and apartments"
+   ],
+   "stages": [
+    "Sediment filtration",
+    "Sand filtration",
+    "Activated carbon filtration",
+    "Cartridge filtration",
+    "Membrane filtration and reverse osmosis",
+    "UV sterilisation / disinfection",
+    "Antiscalant dosing, pH adjustment and other conditioning, depending on configuration"
+   ],
+   "included": [],
+   "variants": []
   },
   {
    "id": 11,
+   "slug": "outdoor-treatment-skid",
    "name": "Outdoor Treatment Skid",
    "category": "RO Plants",
    "caption": "Weather-ready filtration skid suited to borehole and municipal water.",
    "price": null,
    "image": "media/p04.jpg",
+   "placeholder": false,
    "featured": false,
-   "inStock": true
+   "inStock": true,
+   "description": [
+    "A complete reverse osmosis water treatment system built around your water source and daily demand. A weather-ready filtration skid suited to borehole and municipal water.",
+    "Treatment can include sediment filtration, sand filtration, activated carbon filtration, cartridge filtration, membrane filtration and reverse osmosis and UV disinfection, configured to the water you actually have. Not every model has every feature or capacity. We recommend the right configuration after a water test and a capacity assessment."
+   ],
+   "features": [
+    "Multi-source treatment for borehole, dam, river, well and lake water",
+    "Options for low and high TDS water",
+    "Multi-stage filtration and treatment",
+    "Low power use, standard single-phase supply on applicable configurations",
+    "Low-noise operation",
+    "User-friendly operation",
+    "Warranty and after-sales service available"
+   ],
+   "specs": [
+    [
+     "Flow range",
+     "250 to 3,000 litres per hour, depending on model"
+    ],
+    [
+     "Technology",
+     "Multi-stage filtration with reverse osmosis"
+    ],
+    [
+     "Power",
+     "Single-phase on applicable configurations"
+    ],
+    [
+     "Water sources",
+     "Boreholes, dams, rivers, wells, lakes and other raw-water sources, with the correct treatment configuration."
+    ]
+   ],
+   "applications": [
+    "Water refilling businesses",
+    "Schools and institutions",
+    "Hospitals and clinics",
+    "Factories and bottling plants",
+    "Hotels, restaurants and estates",
+    "Homes and apartments"
+   ],
+   "stages": [
+    "Sediment filtration",
+    "Sand filtration",
+    "Activated carbon filtration",
+    "Cartridge filtration",
+    "Membrane filtration and reverse osmosis",
+    "UV sterilisation / disinfection",
+    "Antiscalant dosing, pH adjustment and other conditioning, depending on configuration"
+   ],
+   "included": [],
+   "variants": []
   },
   {
    "id": 12,
+   "slug": "packaged-borehole-treatment-plant",
    "name": "Packaged Borehole Treatment Plant",
    "category": "RO Plants",
    "caption": "Compact green-vessel plant with pump and filtration for borehole water.",
    "price": null,
    "image": "media/p12.jpg",
+   "placeholder": false,
    "featured": false,
-   "inStock": true
+   "inStock": true,
+   "description": [
+    "A complete reverse osmosis water treatment system built around your water source and daily demand. A compact packaged plant with pump and filtration designed for borehole water.",
+    "Treatment can include sediment filtration, sand filtration, activated carbon filtration, cartridge filtration, membrane filtration and reverse osmosis and UV disinfection, configured to the water you actually have. Not every model has every feature or capacity. We recommend the right configuration after a water test and a capacity assessment."
+   ],
+   "features": [
+    "Multi-source treatment for borehole, dam, river, well and lake water",
+    "Options for low and high TDS water",
+    "Multi-stage filtration and treatment",
+    "Low power use, standard single-phase supply on applicable configurations",
+    "Low-noise operation",
+    "User-friendly operation",
+    "Warranty and after-sales service available"
+   ],
+   "specs": [
+    [
+     "Flow range",
+     "250 to 3,000 litres per hour, depending on model"
+    ],
+    [
+     "Technology",
+     "Multi-stage filtration with reverse osmosis"
+    ],
+    [
+     "Power",
+     "Single-phase on applicable configurations"
+    ],
+    [
+     "Water sources",
+     "Boreholes, dams, rivers, wells, lakes and other raw-water sources, with the correct treatment configuration."
+    ]
+   ],
+   "applications": [
+    "Water refilling businesses",
+    "Schools and institutions",
+    "Hospitals and clinics",
+    "Factories and bottling plants",
+    "Hotels, restaurants and estates",
+    "Homes and apartments"
+   ],
+   "stages": [
+    "Sediment filtration",
+    "Sand filtration",
+    "Activated carbon filtration",
+    "Cartridge filtration",
+    "Membrane filtration and reverse osmosis",
+    "UV sterilisation / disinfection",
+    "Antiscalant dosing, pH adjustment and other conditioning, depending on configuration"
+   ],
+   "included": [],
+   "variants": []
   },
   {
    "id": 13,
+   "slug": "home-ro-system",
+   "name": "Home RO System",
+   "category": "RO Plants",
+   "caption": "Reverse osmosis purification system for home use.",
+   "price": null,
+   "image": "media/placeholder.svg",
+   "placeholder": true,
+   "featured": false,
+   "inStock": true,
+   "description": [
+    "A complete reverse osmosis water treatment system built around your water source and daily demand. Sized for household use, giving safe drinking water from tank, borehole or municipal supply.",
+    "Treatment can include sediment filtration, sand filtration, activated carbon filtration, cartridge filtration, membrane filtration and reverse osmosis and UV disinfection, configured to the water you actually have. Not every model has every feature or capacity. We recommend the right configuration after a water test and a capacity assessment."
+   ],
+   "features": [
+    "Multi-source treatment for borehole, dam, river, well and lake water",
+    "Options for low and high TDS water",
+    "Multi-stage filtration and treatment",
+    "Low power use, standard single-phase supply on applicable configurations",
+    "Low-noise operation",
+    "User-friendly operation",
+    "Warranty and after-sales service available"
+   ],
+   "specs": [
+    [
+     "Flow range",
+     "250 to 3,000 litres per hour, depending on model"
+    ],
+    [
+     "Technology",
+     "Multi-stage filtration with reverse osmosis"
+    ],
+    [
+     "Power",
+     "Single-phase on applicable configurations"
+    ],
+    [
+     "Water sources",
+     "Boreholes, dams, rivers, wells, lakes and other raw-water sources, with the correct treatment configuration."
+    ]
+   ],
+   "applications": [
+    "Water refilling businesses",
+    "Schools and institutions",
+    "Hospitals and clinics",
+    "Factories and bottling plants",
+    "Hotels, restaurants and estates",
+    "Homes and apartments"
+   ],
+   "stages": [
+    "Sediment filtration",
+    "Sand filtration",
+    "Activated carbon filtration",
+    "Cartridge filtration",
+    "Membrane filtration and reverse osmosis",
+    "UV sterilisation / disinfection",
+    "Antiscalant dosing, pH adjustment and other conditioning, depending on configuration"
+   ],
+   "included": [],
+   "variants": []
+  },
+  {
+   "id": 14,
+   "slug": "school-ro-water-purifier",
+   "name": "School RO Water Purifier",
+   "category": "RO Plants",
+   "caption": "Reverse osmosis purification equipment for schools and institutions.",
+   "price": null,
+   "image": "media/placeholder.svg",
+   "placeholder": true,
+   "featured": false,
+   "inStock": true,
+   "description": [
+    "A complete reverse osmosis water treatment system built around your water source and daily demand. Built for the daily volume of schools, colleges and other institutions, giving safe drinking water for students and staff.",
+    "Treatment can include sediment filtration, sand filtration, activated carbon filtration, cartridge filtration, membrane filtration and reverse osmosis and UV disinfection, configured to the water you actually have. Not every model has every feature or capacity. We recommend the right configuration after a water test and a capacity assessment."
+   ],
+   "features": [
+    "Multi-source treatment for borehole, dam, river, well and lake water",
+    "Options for low and high TDS water",
+    "Multi-stage filtration and treatment",
+    "Low power use, standard single-phase supply on applicable configurations",
+    "Low-noise operation",
+    "User-friendly operation",
+    "Warranty and after-sales service available"
+   ],
+   "specs": [
+    [
+     "Flow range",
+     "250 to 3,000 litres per hour, depending on model"
+    ],
+    [
+     "Technology",
+     "Multi-stage filtration with reverse osmosis"
+    ],
+    [
+     "Power",
+     "Single-phase on applicable configurations"
+    ],
+    [
+     "Water sources",
+     "Boreholes, dams, rivers, wells, lakes and other raw-water sources, with the correct treatment configuration."
+    ]
+   ],
+   "applications": [
+    "Water refilling businesses",
+    "Schools and institutions",
+    "Hospitals and clinics",
+    "Factories and bottling plants",
+    "Hotels, restaurants and estates",
+    "Homes and apartments"
+   ],
+   "stages": [
+    "Sediment filtration",
+    "Sand filtration",
+    "Activated carbon filtration",
+    "Cartridge filtration",
+    "Membrane filtration and reverse osmosis",
+    "UV sterilisation / disinfection",
+    "Antiscalant dosing, pH adjustment and other conditioning, depending on configuration"
+   ],
+   "included": [],
+   "variants": []
+  },
+  {
+   "id": 15,
+   "slug": "uf-municipal-water-purifier",
+   "name": "UF Municipal Water Purifier",
+   "category": "RO Plants",
+   "caption": "Ultrafiltration, UV and dual RO membranes for municipal or pre-treated water.",
+   "price": null,
+   "image": "media/placeholder.svg",
+   "placeholder": true,
+   "featured": false,
+   "inStock": true,
+   "description": [
+    "A multi-barrier purifier for municipal or pre-treated water that needs further purification. It combines ultrafiltration with UV sterilisation and dual RO membranes in a stainless steel build.",
+    "Dosing, cartridge filtration, a sand filtration tank and an activated-carbon tank prepare the water before it reaches the membranes."
+   ],
+   "features": [
+    "Ultrafiltration membrane",
+    "UV steriliser",
+    "Dosing function",
+    "Cartridge filtration",
+    "Sand filtration tank",
+    "Activated-carbon tank",
+    "Dual RO membranes",
+    "Stainless steel construction"
+   ],
+   "specs": [
+    [
+     "Best for",
+     "Municipal or pre-treated water"
+    ],
+    [
+     "Membranes",
+     "Ultrafiltration plus dual RO"
+    ],
+    [
+     "Construction",
+     "Stainless steel"
+    ]
+   ],
+   "applications": [
+    "Water refilling businesses",
+    "Schools and institutions",
+    "Hospitals and clinics",
+    "Factories and bottling plants",
+    "Hotels, restaurants and estates"
+   ],
+   "stages": [],
+   "included": [],
+   "variants": []
+  },
+  {
+   "id": 16,
+   "slug": "stainless-steel-water-purification-system",
+   "name": "Stainless Steel Water Purification System",
+   "category": "RO Plants",
+   "caption": "Stainless RO systems from 150 to 1,000 litres per hour.",
+   "price": null,
+   "image": "media/placeholder.svg",
+   "placeholder": true,
+   "featured": false,
+   "inStock": true,
+   "description": [
+    "A stainless steel water purification system available in several capacities, from small refill stations to large bottling operations.",
+    "Final specification depends on your capacity and configuration. We recommend the right model after a water test."
+   ],
+   "features": [
+    "Multi-source treatment for borehole, dam, river, well and lake water",
+    "Options for low and high TDS water",
+    "Multi-stage filtration and treatment",
+    "Low power use, standard single-phase supply on applicable configurations",
+    "Low-noise operation",
+    "User-friendly operation",
+    "Warranty and after-sales service available"
+   ],
+   "specs": [
+    [
+     "Flow range",
+     "250 to 3,000 litres per hour, depending on model"
+    ],
+    [
+     "Technology",
+     "Multi-stage filtration with reverse osmosis"
+    ],
+    [
+     "Power",
+     "Single-phase on applicable configurations"
+    ],
+    [
+     "Water sources",
+     "Boreholes, dams, rivers, wells, lakes and other raw-water sources, with the correct treatment configuration."
+    ],
+    [
+     "Available capacities",
+     "150, 250, 500, 750 and 1,000 litres per hour"
+    ]
+   ],
+   "applications": [
+    "Water refilling businesses",
+    "Schools and institutions",
+    "Hospitals and clinics",
+    "Factories and bottling plants",
+    "Hotels, restaurants and estates",
+    "Homes and apartments"
+   ],
+   "stages": [
+    "Sediment filtration",
+    "Sand filtration",
+    "Activated carbon filtration",
+    "Cartridge filtration",
+    "Membrane filtration and reverse osmosis",
+    "UV sterilisation / disinfection",
+    "Antiscalant dosing, pH adjustment and other conditioning, depending on configuration"
+   ],
+   "included": [],
+   "variants": [
+    [
+     "150 litres per hour",
+     "Small refill station or household cluster"
+    ],
+    [
+     "250 litres per hour",
+     "Refill station or small school"
+    ],
+    [
+     "500 litres per hour",
+     "Busy refill business or institution"
+    ],
+    [
+     "750 litres per hour",
+     "Larger institutions and light bottling"
+    ],
+    [
+     "1,000 litres per hour",
+     "Bottling plants and large estates"
+    ]
+   ]
+  },
+  {
+   "id": 17,
+   "slug": "stainless-steel-bottle-rinsing-system",
+   "name": "Stainless Steel Bottle Rinsing System",
+   "category": "RO Plants",
+   "caption": "Stainless bottle-rinsing equipment for refilling and bottle handling.",
+   "price": null,
+   "image": "media/placeholder.svg",
+   "placeholder": true,
+   "featured": false,
+   "inStock": true,
+   "description": [
+    "Stainless steel bottle-rinsing equipment for water refilling and bottle-handling operations. It speeds up cleaning of returnable bottles and keeps your outlet hygienic.",
+    "Configuration, installation and set-up depend on your layout. Request a quotation."
+   ],
+   "features": [
+    "Stainless steel construction",
+    "Designed for water refilling operations",
+    "Suits returnable bottle handling",
+    "Quotation based on your set-up"
+   ],
+   "specs": [
+    [
+     "Material",
+     "Stainless steel"
+    ],
+    [
+     "Pricing",
+     "Request a quotation"
+    ]
+   ],
+   "applications": [
+    "Water refilling businesses",
+    "Bottling plants",
+    "Schools and institutions"
+   ],
+   "stages": [],
+   "included": [],
+   "variants": []
+  },
+  {
+   "id": 18,
+   "slug": "milk-water-atm-dispenser",
    "name": "Milk / Water ATM Dispenser",
    "category": "Vending & ATMs",
    "caption": "Self-service vending ATM with a bright, branded cabinet. Ideal for fresh milk or water.",
    "price": null,
    "image": "media/p03.jpg",
+   "placeholder": false,
    "featured": true,
-   "inStock": true
+   "inStock": true,
+   "description": [
+    "A self-service vending ATM with a bright, branded cabinet, suited to fresh milk or purified water.",
+    "Built with a food-grade stainless-steel milk tank and stainless-steel body, it runs on a standard single-phase supply, uses little energy and operates quietly. A portable body with wheels makes it easy to position."
+   ],
+   "features": [
+    "High-quality pump",
+    "Password-protected PLC controller",
+    "Self-cleaning system",
+    "Kenyan-shilling settings, with sales from as little as KSh 10",
+    "Automatic sales record keeping",
+    "Food-grade stainless-steel milk tank and stainless-steel body",
+    "Customisation options",
+    "Low energy use and quiet operation",
+    "Portable body on wheels"
+   ],
+   "specs": [
+    [
+     "Reference model",
+     "50-litre model; larger capacities available"
+    ],
+    [
+     "Tank",
+     "Food-grade stainless steel"
+    ],
+    [
+     "Controller",
+     "Password-protected PLC"
+    ],
+    [
+     "Power",
+     "Standard single-phase"
+    ],
+    [
+     "Warranty",
+     "Available; confirm terms when ordering"
+    ]
+   ],
+   "applications": [
+    "Dairy cooperatives",
+    "Milk retail shops",
+    "Roadside and market outlets",
+    "Supermarkets and estates",
+    "Farmers selling directly"
+   ],
+   "stages": [],
+   "included": [],
+   "variants": []
   },
   {
-   "id": 14,
+   "id": 19,
+   "slug": "fresh-milk-atm-front-view",
    "name": "Fresh Milk ATM, Front View",
    "category": "Vending & ATMs",
    "caption": "Standalone fresh milk vending unit ready for dairy cooperatives and shops.",
    "price": null,
    "image": "media/p18.jpg",
+   "placeholder": false,
    "featured": false,
-   "inStock": true
+   "inStock": true,
+   "description": [
+    "A self-service milk vending ATM for dairy shops, cooperatives and roadside sales. Customers pay and the machine dispenses a measured quantity of fresh milk, with the sales recorded automatically.",
+    "Built with a food-grade stainless-steel milk tank and stainless-steel body, it runs on a standard single-phase supply, uses little energy and operates quietly. A portable body with wheels makes it easy to position."
+   ],
+   "features": [
+    "High-quality pump",
+    "Password-protected PLC controller",
+    "Self-cleaning system",
+    "Kenyan-shilling settings, with sales from as little as KSh 10",
+    "Automatic sales record keeping",
+    "Food-grade stainless-steel milk tank and stainless-steel body",
+    "Customisation options",
+    "Low energy use and quiet operation",
+    "Portable body on wheels"
+   ],
+   "specs": [
+    [
+     "Reference model",
+     "50-litre model; larger capacities available"
+    ],
+    [
+     "Tank",
+     "Food-grade stainless steel"
+    ],
+    [
+     "Controller",
+     "Password-protected PLC"
+    ],
+    [
+     "Power",
+     "Standard single-phase"
+    ],
+    [
+     "Warranty",
+     "Available; confirm terms when ordering"
+    ]
+   ],
+   "applications": [
+    "Dairy cooperatives",
+    "Milk retail shops",
+    "Roadside and market outlets",
+    "Supermarkets and estates",
+    "Farmers selling directly"
+   ],
+   "stages": [],
+   "included": [],
+   "variants": []
   },
   {
-   "id": 15,
+   "id": 20,
+   "slug": "fresh-milk-atm-side-view",
    "name": "Fresh Milk ATM, Side View",
    "category": "Vending & ATMs",
    "caption": "Weather-tough cabinet designed for outdoor roadside and market sites.",
    "price": null,
    "image": "media/p19.jpg",
+   "placeholder": false,
    "featured": false,
-   "inStock": true
+   "inStock": true,
+   "description": [
+    "A self-service milk vending ATM for dairy shops, cooperatives and roadside sales. Customers pay and the machine dispenses a measured quantity of fresh milk, with the sales recorded automatically.",
+    "Built with a food-grade stainless-steel milk tank and stainless-steel body, it runs on a standard single-phase supply, uses little energy and operates quietly. A portable body with wheels makes it easy to position."
+   ],
+   "features": [
+    "High-quality pump",
+    "Password-protected PLC controller",
+    "Self-cleaning system",
+    "Kenyan-shilling settings, with sales from as little as KSh 10",
+    "Automatic sales record keeping",
+    "Food-grade stainless-steel milk tank and stainless-steel body",
+    "Customisation options",
+    "Low energy use and quiet operation",
+    "Portable body on wheels"
+   ],
+   "specs": [
+    [
+     "Reference model",
+     "50-litre model; larger capacities available"
+    ],
+    [
+     "Tank",
+     "Food-grade stainless steel"
+    ],
+    [
+     "Controller",
+     "Password-protected PLC"
+    ],
+    [
+     "Power",
+     "Standard single-phase"
+    ],
+    [
+     "Warranty",
+     "Available; confirm terms when ordering"
+    ]
+   ],
+   "applications": [
+    "Dairy cooperatives",
+    "Milk retail shops",
+    "Roadside and market outlets",
+    "Supermarkets and estates",
+    "Farmers selling directly"
+   ],
+   "stages": [],
+   "included": [],
+   "variants": []
   },
   {
-   "id": 16,
+   "id": 21,
+   "slug": "milk-atm-100-litres",
+   "name": "Milk ATM, 100 Litres",
+   "category": "Vending & ATMs",
+   "caption": "100-litre milk vending ATM for higher-volume dairy sales.",
+   "price": null,
+   "image": "media/placeholder.svg",
+   "placeholder": true,
+   "featured": false,
+   "inStock": true,
+   "description": [
+    "A self-service milk vending ATM for dairy shops, cooperatives and roadside sales. Customers pay and the machine dispenses a measured quantity of fresh milk, with the sales recorded automatically.",
+    "Built with a food-grade stainless-steel milk tank and stainless-steel body, it runs on a standard single-phase supply, uses little energy and operates quietly. A portable body with wheels makes it easy to position."
+   ],
+   "features": [
+    "High-quality pump",
+    "Password-protected PLC controller",
+    "Self-cleaning system",
+    "Kenyan-shilling settings, with sales from as little as KSh 10",
+    "Automatic sales record keeping",
+    "Food-grade stainless-steel milk tank and stainless-steel body",
+    "Customisation options",
+    "Low energy use and quiet operation",
+    "Portable body on wheels"
+   ],
+   "specs": [
+    [
+     "Tank capacity",
+     "100 litres"
+    ],
+    [
+     "Tank",
+     "Food-grade stainless steel"
+    ],
+    [
+     "Controller",
+     "Password-protected PLC"
+    ],
+    [
+     "Power",
+     "Standard single-phase"
+    ],
+    [
+     "Warranty",
+     "Available; confirm terms when ordering"
+    ]
+   ],
+   "applications": [
+    "Dairy cooperatives",
+    "Milk retail shops",
+    "Roadside and market outlets",
+    "Supermarkets and estates",
+    "Farmers selling directly"
+   ],
+   "stages": [],
+   "included": [],
+   "variants": []
+  },
+  {
+   "id": 22,
+   "slug": "milk-atm-150-litres",
+   "name": "Milk ATM, 150 Litres",
+   "category": "Vending & ATMs",
+   "caption": "150-litre milk vending ATM for busy outlets and cooperatives.",
+   "price": null,
+   "image": "media/placeholder.svg",
+   "placeholder": true,
+   "featured": false,
+   "inStock": true,
+   "description": [
+    "A self-service milk vending ATM for dairy shops, cooperatives and roadside sales. Customers pay and the machine dispenses a measured quantity of fresh milk, with the sales recorded automatically.",
+    "Built with a food-grade stainless-steel milk tank and stainless-steel body, it runs on a standard single-phase supply, uses little energy and operates quietly. A portable body with wheels makes it easy to position."
+   ],
+   "features": [
+    "High-quality pump",
+    "Password-protected PLC controller",
+    "Self-cleaning system",
+    "Kenyan-shilling settings, with sales from as little as KSh 10",
+    "Automatic sales record keeping",
+    "Food-grade stainless-steel milk tank and stainless-steel body",
+    "Customisation options",
+    "Low energy use and quiet operation",
+    "Portable body on wheels"
+   ],
+   "specs": [
+    [
+     "Tank capacity",
+     "150 litres"
+    ],
+    [
+     "Tank",
+     "Food-grade stainless steel"
+    ],
+    [
+     "Controller",
+     "Password-protected PLC"
+    ],
+    [
+     "Power",
+     "Standard single-phase"
+    ],
+    [
+     "Warranty",
+     "Available; confirm terms when ordering"
+    ]
+   ],
+   "applications": [
+    "Dairy cooperatives",
+    "Milk retail shops",
+    "Roadside and market outlets",
+    "Supermarkets and estates",
+    "Farmers selling directly"
+   ],
+   "stages": [],
+   "included": [],
+   "variants": []
+  },
+  {
+   "id": 23,
+   "slug": "wall-mounted-milk-atm",
+   "name": "Wall Mounted Milk ATM",
+   "category": "Vending & ATMs",
+   "caption": "Wall-mounted milk vending and dispensing machine that saves floor space.",
+   "price": null,
+   "image": "media/placeholder.svg",
+   "placeholder": true,
+   "featured": false,
+   "inStock": true,
+   "description": [
+    "A wall-mounted milk vending machine that saves floor space, ideal for shops and supermarkets.",
+    "Built with a food-grade stainless-steel milk tank and stainless-steel body, it runs on a standard single-phase supply, uses little energy and operates quietly. A portable body with wheels makes it easy to position."
+   ],
+   "features": [
+    "High-quality pump",
+    "Password-protected PLC controller",
+    "Self-cleaning system",
+    "Kenyan-shilling settings, with sales from as little as KSh 10",
+    "Automatic sales record keeping",
+    "Food-grade stainless-steel milk tank and stainless-steel body",
+    "Customisation options",
+    "Low energy use and quiet operation",
+    "Portable body on wheels"
+   ],
+   "specs": [
+    [
+     "Mounting",
+     "Wall mounted"
+    ],
+    [
+     "Tank",
+     "Food-grade stainless steel"
+    ],
+    [
+     "Controller",
+     "Password-protected PLC"
+    ],
+    [
+     "Power",
+     "Standard single-phase"
+    ],
+    [
+     "Warranty",
+     "Available; confirm terms when ordering"
+    ]
+   ],
+   "applications": [
+    "Dairy cooperatives",
+    "Milk retail shops",
+    "Roadside and market outlets",
+    "Supermarkets and estates",
+    "Farmers selling directly"
+   ],
+   "stages": [],
+   "included": [],
+   "variants": []
+  },
+  {
+   "id": 24,
+   "slug": "dairy-milk-dispenser",
+   "name": "Dairy Milk Dispenser",
+   "category": "Vending & ATMs",
+   "caption": "Milk dispensing equipment for retail and dairy vending.",
+   "price": null,
+   "image": "media/placeholder.svg",
+   "placeholder": true,
+   "featured": false,
+   "inStock": true,
+   "description": [
+    "A self-service milk vending ATM for dairy shops, cooperatives and roadside sales. Customers pay and the machine dispenses a measured quantity of fresh milk, with the sales recorded automatically.",
+    "Built with a food-grade stainless-steel milk tank and stainless-steel body, it runs on a standard single-phase supply, uses little energy and operates quietly. A portable body with wheels makes it easy to position."
+   ],
+   "features": [
+    "High-quality pump",
+    "Password-protected PLC controller",
+    "Self-cleaning system",
+    "Kenyan-shilling settings, with sales from as little as KSh 10",
+    "Automatic sales record keeping",
+    "Food-grade stainless-steel milk tank and stainless-steel body",
+    "Customisation options",
+    "Low energy use and quiet operation",
+    "Portable body on wheels"
+   ],
+   "specs": [
+    [
+     "Reference model",
+     "50-litre model; larger capacities available"
+    ],
+    [
+     "Tank",
+     "Food-grade stainless steel"
+    ],
+    [
+     "Controller",
+     "Password-protected PLC"
+    ],
+    [
+     "Power",
+     "Standard single-phase"
+    ],
+    [
+     "Warranty",
+     "Available; confirm terms when ordering"
+    ]
+   ],
+   "applications": [
+    "Dairy cooperatives",
+    "Milk retail shops",
+    "Roadside and market outlets",
+    "Supermarkets and estates",
+    "Farmers selling directly"
+   ],
+   "stages": [],
+   "included": [],
+   "variants": []
+  },
+  {
+   "id": 25,
+   "slug": "kerosene-atm",
+   "name": "Kerosene ATM",
+   "category": "Vending & ATMs",
+   "caption": "Kerosene vending and dispensing ATM for measured retail sales.",
+   "price": null,
+   "image": "media/placeholder.svg",
+   "placeholder": true,
+   "featured": false,
+   "inStock": true,
+   "description": [
+    "A kerosene vending ATM that dispenses measured quantities, reducing spillage and wastage and making sales quicker and cleaner.",
+    "A practical outlet for fuel retailers, shops and community points."
+   ],
+   "features": [
+    "Measured, self-service dispensing",
+    "Less spillage and wastage",
+    "Durable construction for daily use",
+    "Customisable capacity"
+   ],
+   "specs": [
+    [
+     "Product",
+     "Kerosene"
+    ],
+    [
+     "Dispensing",
+     "Measured quantity"
+    ]
+   ],
+   "applications": [
+    "Fuel retailers",
+    "Village shops",
+    "Community sales points"
+   ],
+   "stages": [],
+   "included": [],
+   "variants": []
+  },
+  {
+   "id": 26,
+   "slug": "purified-drinking-water-station",
    "name": "Purified Drinking Water Station",
    "category": "Refill Stations",
    "caption": "Branded purified water station with dispensing taps and a clean tiled counter.",
    "price": null,
    "image": "media/p20.jpg",
+   "placeholder": false,
    "featured": true,
-   "inStock": true
+   "inStock": true,
+   "description": [
+    "A branded purified water station with dispensing taps and a clean tiled counter.",
+    "A refill station is one of the quickest ways to open a water business: customers bring their own bottles and pay per litre. Pair it with one of our RO plants for purified water."
+   ],
+   "features": [
+    "Dispensing taps for 20-litre and smaller bottles",
+    "Clean counter and branding",
+    "Works with an RO purification plant",
+    "Customisable layout"
+   ],
+   "specs": [
+    [
+     "Type",
+     "Counter station"
+    ]
+   ],
+   "applications": [
+    "Water refilling businesses",
+    "Estates and apartments",
+    "Schools and institutions",
+    "Shopping centres",
+    "Roadside outlets"
+   ],
+   "stages": [],
+   "included": [],
+   "variants": []
   },
   {
-   "id": 17,
+   "id": 27,
+   "slug": "water-refill-station-sink-unit",
    "name": "Water Refill Station Sink Unit",
    "category": "Refill Stations",
    "caption": "Stainless sink-top refill station with branded signage and drainage.",
    "price": null,
    "image": "media/p31.jpg",
+   "placeholder": false,
    "featured": false,
-   "inStock": true
+   "inStock": true,
+   "description": [
+    "A stainless sink-top refill station with branded signage and proper drainage. Table-top stations with an integrated washing sink make bottle rinsing easy.",
+    "A refill station is one of the quickest ways to open a water business: customers bring their own bottles and pay per litre. Pair it with one of our RO plants for purified water."
+   ],
+   "features": [
+    "Integrated washing sink",
+    "Stainless finish",
+    "Branded signage",
+    "Proper drainage"
+   ],
+   "specs": [
+    [
+     "Type",
+     "Table-top with washing sink"
+    ]
+   ],
+   "applications": [
+    "Water refilling businesses",
+    "Estates and apartments",
+    "Schools and institutions",
+    "Shopping centres",
+    "Roadside outlets"
+   ],
+   "stages": [],
+   "included": [],
+   "variants": []
   },
   {
-   "id": 18,
+   "id": 28,
+   "slug": "water-refill-station-counter",
    "name": "Water Refill Station Counter",
    "category": "Refill Stations",
    "caption": "Full counter-style refill outlet for 20L bottles, ready to trade.",
    "price": null,
    "image": "media/p35.jpg",
+   "placeholder": false,
    "featured": false,
-   "inStock": true
+   "inStock": true,
+   "description": [
+    "A full counter-style refill outlet for 20-litre bottles, ready to trade.",
+    "A refill station is one of the quickest ways to open a water business: customers bring their own bottles and pay per litre. Pair it with one of our RO plants for purified water."
+   ],
+   "features": [
+    "Full counter layout",
+    "Fits 20-litre bottles",
+    "Ready to trade on installation"
+   ],
+   "specs": [
+    [
+     "Type",
+     "Counter outlet"
+    ]
+   ],
+   "applications": [
+    "Water refilling businesses",
+    "Estates and apartments",
+    "Schools and institutions",
+    "Shopping centres",
+    "Roadside outlets"
+   ],
+   "stages": [],
+   "included": [],
+   "variants": []
   },
   {
-   "id": 19,
+   "id": 29,
+   "slug": "refill-rack-with-filtration",
    "name": "Refill Rack with Filtration",
    "category": "Refill Stations",
    "caption": "Mini refill system with blue filter housings and a bottle rack.",
    "price": null,
    "image": "media/p28.jpg",
+   "placeholder": false,
    "featured": false,
-   "inStock": true
+   "inStock": true,
+   "description": [
+    "A mini refill system with blue filter housings and a bottle rack, a low-cost way to start.",
+    "A refill station is one of the quickest ways to open a water business: customers bring their own bottles and pay per litre. Pair it with one of our RO plants for purified water."
+   ],
+   "features": [
+    "Filter housings built in",
+    "Bottle rack included",
+    "Compact footprint"
+   ],
+   "specs": [
+    [
+     "Type",
+     "Mini refill rack"
+    ]
+   ],
+   "applications": [
+    "Water refilling businesses",
+    "Estates and apartments",
+    "Schools and institutions",
+    "Shopping centres",
+    "Roadside outlets"
+   ],
+   "stages": [],
+   "included": [],
+   "variants": []
   },
   {
-   "id": 20,
+   "id": 30,
+   "slug": "cabinet-type-water-refilling-station-double-tap",
+   "name": "Cabinet Type Water Refilling Station, Double Taps",
+   "category": "Refill Stations",
+   "caption": "Cabinet-style water refilling and vending station with two taps.",
+   "price": null,
+   "image": "media/placeholder.svg",
+   "placeholder": true,
+   "featured": false,
+   "inStock": true,
+   "description": [
+    "A cabinet-style refilling and vending station with two taps, so two customers can fill at once.",
+    "A refill station is one of the quickest ways to open a water business: customers bring their own bottles and pay per litre. Pair it with one of our RO plants for purified water."
+   ],
+   "features": [
+    "Two dispensing taps",
+    "Enclosed cabinet design",
+    "Automatic vending operation"
+   ],
+   "specs": [
+    [
+     "Taps",
+     "Two"
+    ],
+    [
+     "Style",
+     "Cabinet"
+    ]
+   ],
+   "applications": [
+    "Water refilling businesses",
+    "Estates and apartments",
+    "Schools and institutions",
+    "Shopping centres",
+    "Roadside outlets"
+   ],
+   "stages": [],
+   "included": [],
+   "variants": []
+  },
+  {
+   "id": 31,
+   "slug": "open-cabinet-double-tap-water-refilling-station",
+   "name": "Open Cabinet Double Tap Water Refilling Station",
+   "category": "Refill Stations",
+   "caption": "Open-cabinet water vending and refilling station with two taps.",
+   "price": null,
+   "image": "media/placeholder.svg",
+   "placeholder": true,
+   "featured": false,
+   "inStock": true,
+   "description": [
+    "An open-cabinet water vending station with two taps for quick, easy bottle filling.",
+    "A refill station is one of the quickest ways to open a water business: customers bring their own bottles and pay per litre. Pair it with one of our RO plants for purified water."
+   ],
+   "features": [
+    "Two dispensing taps",
+    "Open cabinet for easy bottle access"
+   ],
+   "specs": [
+    [
+     "Taps",
+     "Two"
+    ],
+    [
+     "Style",
+     "Open cabinet"
+    ]
+   ],
+   "applications": [
+    "Water refilling businesses",
+    "Estates and apartments",
+    "Schools and institutions",
+    "Shopping centres",
+    "Roadside outlets"
+   ],
+   "stages": [],
+   "included": [],
+   "variants": []
+  },
+  {
+   "id": 32,
+   "slug": "table-top-water-refilling-station-with-washing-sink",
+   "name": "Table Top Water Refilling Station with Washing Sink",
+   "category": "Refill Stations",
+   "caption": "Table-top water refilling station with an integrated washing sink.",
+   "price": null,
+   "image": "media/placeholder.svg",
+   "placeholder": true,
+   "featured": false,
+   "inStock": true,
+   "description": [
+    "A table-top refilling station with an integrated washing sink for rinsing bottles before filling.",
+    "A refill station is one of the quickest ways to open a water business: customers bring their own bottles and pay per litre. Pair it with one of our RO plants for purified water."
+   ],
+   "features": [
+    "Integrated washing sink",
+    "Table-top design saves space"
+   ],
+   "specs": [
+    [
+     "Style",
+     "Table top"
+    ],
+    [
+     "Extra",
+     "Washing sink"
+    ]
+   ],
+   "applications": [
+    "Water refilling businesses",
+    "Estates and apartments",
+    "Schools and institutions",
+    "Shopping centres",
+    "Roadside outlets"
+   ],
+   "stages": [],
+   "included": [],
+   "variants": []
+  },
+  {
+   "id": 33,
+   "slug": "table-type-water-refilling-station-double-taps",
+   "name": "Table Type Water Refilling Station, Double Taps",
+   "category": "Refill Stations",
+   "caption": "Table-type water refilling station with double taps.",
+   "price": null,
+   "image": "media/placeholder.svg",
+   "placeholder": true,
+   "featured": false,
+   "inStock": true,
+   "description": [
+    "A table-type refilling station with two taps for faster service.",
+    "A refill station is one of the quickest ways to open a water business: customers bring their own bottles and pay per litre. Pair it with one of our RO plants for purified water."
+   ],
+   "features": [
+    "Two dispensing taps",
+    "Table-type design"
+   ],
+   "specs": [
+    [
+     "Taps",
+     "Two"
+    ],
+    [
+     "Style",
+     "Table type"
+    ]
+   ],
+   "applications": [
+    "Water refilling businesses",
+    "Estates and apartments",
+    "Schools and institutions",
+    "Shopping centres",
+    "Roadside outlets"
+   ],
+   "stages": [],
+   "included": [],
+   "variants": []
+  },
+  {
+   "id": 34,
+   "slug": "water-refilling-station-single-tap",
+   "name": "Water Refilling Station, Single Tap",
+   "category": "Refill Stations",
+   "caption": "Water refilling and vending station with a single dispensing tap.",
+   "price": null,
+   "image": "media/placeholder.svg",
+   "placeholder": true,
+   "featured": false,
+   "inStock": true,
+   "description": [
+    "A simple, affordable refilling station with a single dispensing tap, ideal for starting out.",
+    "A refill station is one of the quickest ways to open a water business: customers bring their own bottles and pay per litre. Pair it with one of our RO plants for purified water."
+   ],
+   "features": [
+    "Single dispensing tap",
+    "Compact and affordable"
+   ],
+   "specs": [
+    [
+     "Taps",
+     "One"
+    ]
+   ],
+   "applications": [
+    "Water refilling businesses",
+    "Estates and apartments",
+    "Schools and institutions",
+    "Shopping centres",
+    "Roadside outlets"
+   ],
+   "stages": [],
+   "included": [],
+   "variants": []
+  },
+  {
+   "id": 35,
+   "slug": "cooking-oil-atm-salad-oil-atm",
+   "name": "Cooking Oil ATM (Salad Oil ATM)",
+   "category": "Cooking Oil ATMs",
+   "caption": "Cooking oil vending machine for measured retail sales.",
+   "price": null,
+   "image": "media/placeholder.svg",
+   "placeholder": true,
+   "featured": false,
+   "inStock": true,
+   "description": [
+    "A cooking oil (salad oil) vending ATM that lets you sell oil by the litre, in any quantity your customer wants, with minimal labour. Also sold as a salad oil ATM or cooking oil dispenser.",
+    "A low-cost way to start or grow a retail business, with cleaner handling and less wastage than decanting by hand."
+   ],
+   "features": [
+    "Self-service oil dispensing",
+    "Measured sales, less wastage",
+    "Easy to refill and keep clean",
+    "Suited to shops, kiosks and markets",
+    "Customisable capacity and finish"
+   ],
+   "specs": [
+    [
+     "Dispensing",
+     "Self-service, measured quantity"
+    ],
+    [
+     "Product",
+     "Cooking oil / salad oil"
+    ]
+   ],
+   "applications": [
+    "Retail shops and kiosks",
+    "Market traders",
+    "Wholesalers and distributors",
+    "Supermarkets",
+    "Households buying loose oil"
+   ],
+   "stages": [],
+   "included": [],
+   "variants": []
+  },
+  {
+   "id": 36,
+   "slug": "mama-pima-cooking-oil-atm",
+   "name": "Mama Pima Cooking Oil ATM",
+   "category": "Cooking Oil ATMs",
+   "caption": "Mama Pima style cooking oil vending ATM and dispenser.",
+   "price": null,
+   "image": "media/placeholder.svg",
+   "placeholder": true,
+   "featured": false,
+   "inStock": true,
+   "description": [
+    "A cooking oil (salad oil) vending ATM that lets you sell oil by the litre, in any quantity your customer wants, with minimal labour. A Mama Pima style dispenser for selling oil in small, affordable quantities.",
+    "A low-cost way to start or grow a retail business, with cleaner handling and less wastage than decanting by hand."
+   ],
+   "features": [
+    "Self-service oil dispensing",
+    "Measured sales, less wastage",
+    "Easy to refill and keep clean",
+    "Suited to shops, kiosks and markets",
+    "Customisable capacity and finish"
+   ],
+   "specs": [
+    [
+     "Dispensing",
+     "Self-service, measured quantity"
+    ],
+    [
+     "Product",
+     "Cooking oil / salad oil"
+    ]
+   ],
+   "applications": [
+    "Retail shops and kiosks",
+    "Market traders",
+    "Wholesalers and distributors",
+    "Supermarkets",
+    "Households buying loose oil"
+   ],
+   "stages": [],
+   "included": [],
+   "variants": []
+  },
+  {
+   "id": 37,
+   "slug": "salad-cooking-oil-atm-20-litres",
+   "name": "Salad Cooking Oil ATM, 20 Litres",
+   "category": "Cooking Oil ATMs",
+   "caption": "20-litre salad and cooking oil ATM for small outlets.",
+   "price": null,
+   "image": "media/placeholder.svg",
+   "placeholder": true,
+   "featured": false,
+   "inStock": true,
+   "description": [
+    "A cooking oil (salad oil) vending ATM that lets you sell oil by the litre, in any quantity your customer wants, with minimal labour. ",
+    "A low-cost way to start or grow a retail business, with cleaner handling and less wastage than decanting by hand."
+   ],
+   "features": [
+    "Self-service oil dispensing",
+    "Measured sales, less wastage",
+    "Easy to refill and keep clean",
+    "Suited to shops, kiosks and markets",
+    "Customisable capacity and finish"
+   ],
+   "specs": [
+    [
+     "Tank capacity",
+     "20 litres"
+    ],
+    [
+     "Dispensing",
+     "Self-service, measured quantity"
+    ],
+    [
+     "Product",
+     "Cooking oil / salad oil"
+    ]
+   ],
+   "applications": [
+    "Retail shops and kiosks",
+    "Market traders",
+    "Wholesalers and distributors",
+    "Supermarkets",
+    "Households buying loose oil"
+   ],
+   "stages": [],
+   "included": [],
+   "variants": []
+  },
+  {
+   "id": 38,
+   "slug": "salad-cooking-oil-atm-40-litres",
+   "name": "Salad Cooking Oil ATM, 40 Litres",
+   "category": "Cooking Oil ATMs",
+   "caption": "40-litre salad and cooking oil ATM.",
+   "price": null,
+   "image": "media/placeholder.svg",
+   "placeholder": true,
+   "featured": false,
+   "inStock": true,
+   "description": [
+    "A cooking oil (salad oil) vending ATM that lets you sell oil by the litre, in any quantity your customer wants, with minimal labour. ",
+    "A low-cost way to start or grow a retail business, with cleaner handling and less wastage than decanting by hand."
+   ],
+   "features": [
+    "Self-service oil dispensing",
+    "Measured sales, less wastage",
+    "Easy to refill and keep clean",
+    "Suited to shops, kiosks and markets",
+    "Customisable capacity and finish"
+   ],
+   "specs": [
+    [
+     "Tank capacity",
+     "40 litres"
+    ],
+    [
+     "Dispensing",
+     "Self-service, measured quantity"
+    ],
+    [
+     "Product",
+     "Cooking oil / salad oil"
+    ]
+   ],
+   "applications": [
+    "Retail shops and kiosks",
+    "Market traders",
+    "Wholesalers and distributors",
+    "Supermarkets",
+    "Households buying loose oil"
+   ],
+   "stages": [],
+   "included": [],
+   "variants": []
+  },
+  {
+   "id": 39,
+   "slug": "salad-cooking-oil-atm-50-litres",
+   "name": "Salad Cooking Oil ATM, 50 Litres",
+   "category": "Cooking Oil ATMs",
+   "caption": "50-litre salad and cooking oil ATM.",
+   "price": null,
+   "image": "media/placeholder.svg",
+   "placeholder": true,
+   "featured": false,
+   "inStock": true,
+   "description": [
+    "A cooking oil (salad oil) vending ATM that lets you sell oil by the litre, in any quantity your customer wants, with minimal labour. ",
+    "A low-cost way to start or grow a retail business, with cleaner handling and less wastage than decanting by hand."
+   ],
+   "features": [
+    "Self-service oil dispensing",
+    "Measured sales, less wastage",
+    "Easy to refill and keep clean",
+    "Suited to shops, kiosks and markets",
+    "Customisable capacity and finish"
+   ],
+   "specs": [
+    [
+     "Tank capacity",
+     "50 litres"
+    ],
+    [
+     "Dispensing",
+     "Self-service, measured quantity"
+    ],
+    [
+     "Product",
+     "Cooking oil / salad oil"
+    ]
+   ],
+   "applications": [
+    "Retail shops and kiosks",
+    "Market traders",
+    "Wholesalers and distributors",
+    "Supermarkets",
+    "Households buying loose oil"
+   ],
+   "stages": [],
+   "included": [],
+   "variants": []
+  },
+  {
+   "id": 40,
+   "slug": "salad-cooking-oil-atm-100-litres",
+   "name": "Salad Cooking Oil ATM, 100 Litres",
+   "category": "Cooking Oil ATMs",
+   "caption": "100-litre salad and cooking oil dispenser for high-volume sales.",
+   "price": null,
+   "image": "media/placeholder.svg",
+   "placeholder": true,
+   "featured": false,
+   "inStock": true,
+   "description": [
+    "A cooking oil (salad oil) vending ATM that lets you sell oil by the litre, in any quantity your customer wants, with minimal labour. ",
+    "A low-cost way to start or grow a retail business, with cleaner handling and less wastage than decanting by hand."
+   ],
+   "features": [
+    "Self-service oil dispensing",
+    "Measured sales, less wastage",
+    "Easy to refill and keep clean",
+    "Suited to shops, kiosks and markets",
+    "Customisable capacity and finish"
+   ],
+   "specs": [
+    [
+     "Tank capacity",
+     "100 litres"
+    ],
+    [
+     "Dispensing",
+     "Self-service, measured quantity"
+    ],
+    [
+     "Product",
+     "Cooking oil / salad oil"
+    ]
+   ],
+   "applications": [
+    "Retail shops and kiosks",
+    "Market traders",
+    "Wholesalers and distributors",
+    "Supermarkets",
+    "Households buying loose oil"
+   ],
+   "stages": [],
+   "included": [],
+   "variants": []
+  },
+  {
+   "id": 41,
+   "slug": "stainless-steel-cooking-oil-atm",
+   "name": "Stainless Steel Cooking Oil ATM",
+   "category": "Cooking Oil ATMs",
+   "caption": "Stainless steel cooking oil vending machine.",
+   "price": null,
+   "image": "media/placeholder.svg",
+   "placeholder": true,
+   "featured": false,
+   "inStock": true,
+   "description": [
+    "A cooking oil (salad oil) vending ATM that lets you sell oil by the litre, in any quantity your customer wants, with minimal labour. Stainless steel construction for hygiene, durability and easy cleaning.",
+    "A low-cost way to start or grow a retail business, with cleaner handling and less wastage than decanting by hand."
+   ],
+   "features": [
+    "Self-service oil dispensing",
+    "Measured sales, less wastage",
+    "Easy to refill and keep clean",
+    "Suited to shops, kiosks and markets",
+    "Customisable capacity and finish"
+   ],
+   "specs": [
+    [
+     "Dispensing",
+     "Self-service, measured quantity"
+    ],
+    [
+     "Product",
+     "Cooking oil / salad oil"
+    ]
+   ],
+   "applications": [
+    "Retail shops and kiosks",
+    "Market traders",
+    "Wholesalers and distributors",
+    "Supermarkets",
+    "Households buying loose oil"
+   ],
+   "stages": [],
+   "included": [],
+   "variants": []
+  },
+  {
+   "id": 42,
+   "slug": "milk-chillers-and-cooling-tanks",
+   "name": "Milk Chillers and Cooling Tanks",
+   "category": "Dairy Processing",
+   "caption": "Stainless milk cooling tanks with digital temperature control.",
+   "price": null,
+   "image": "media/placeholder.svg",
+   "placeholder": true,
+   "featured": false,
+   "inStock": true,
+   "description": [
+    "Milk chillers and cooling tanks keep milk cold and fresh from collection to sale. Food-grade stainless steel throughout, including valves, with an efficient cooling mechanism.",
+    "Insulation is designed to keep milk cold for extended periods, even during power interruptions, according to the manufacturer."
+   ],
+   "features": [
+    "Digital temperature controller and thermometer",
+    "Self-cleaning system",
+    "Different capacities available",
+    "Keeps milk cold for extended periods, including during power interruptions",
+    "Efficient cooling mechanism",
+    "Food-grade stainless steel, including valves",
+    "Low energy use, quiet operation",
+    "Compact design",
+    "Standard single-phase power"
+   ],
+   "specs": [
+    [
+     "Reference size",
+     "200-litre unit; other capacities available"
+    ],
+    [
+     "Material",
+     "Food-grade stainless steel"
+    ],
+    [
+     "Control",
+     "Digital temperature controller"
+    ],
+    [
+     "Power",
+     "Standard single-phase"
+    ]
+   ],
+   "applications": [
+    "Dairy cooperatives",
+    "Collection centres",
+    "Milk processors",
+    "Large dairy farms",
+    "Milk retail outlets"
+   ],
+   "stages": [],
+   "included": [],
+   "variants": []
+  },
+  {
+   "id": 43,
+   "slug": "milk-pasteurizer",
+   "name": "Milk Pasteurizer",
+   "category": "Dairy Processing",
+   "caption": "Jacketed pasteurizer with agitator, digital gauge and self-cleaning system.",
+   "price": null,
+   "image": "media/placeholder.svg",
+   "placeholder": true,
+   "featured": false,
+   "inStock": true,
+   "description": [
+    "A jacketed pasteurizer that heats milk evenly and safely, designed to meet KEBS requirements.",
+    "Heating can be electric, gas or steam, and dimensions can be customised to your site."
+   ],
+   "features": [
+    "Different capacities available",
+    "Energy-efficient indirect heating (electricity, gas or steam)",
+    "Single- or three-phase power depending on capacity",
+    "Agitator for even heating",
+    "Digital temperature gauge",
+    "Cooling mechanism",
+    "Self-cleaning system",
+    "Jacketed body",
+    "Food-grade stainless steel milk-contact parts",
+    "Customisable dimensions"
+   ],
+   "specs": [
+    [
+     "Heating",
+     "Indirect: electricity, gas or steam"
+    ],
+    [
+     "Power",
+     "Single- or three-phase, depending on capacity"
+    ],
+    [
+     "Compliance",
+     "Designed to meet KEBS requirements"
+    ],
+    [
+     "Contact parts",
+     "Food-grade stainless steel"
+    ]
+   ],
+   "applications": [
+    "Dairy processors",
+    "Cooperatives",
+    "Yoghurt and ghee producers",
+    "Schools and institutions with dairy units"
+   ],
+   "stages": [],
+   "included": [],
+   "variants": []
+  },
+  {
+   "id": 44,
+   "slug": "ro-water-purification-business-package",
+   "name": "Reverse Osmosis Water Purification Package",
+   "category": "Business Packages",
+   "caption": "Complete RO business package with tank, branding, table and installation.",
+   "price": null,
+   "image": "media/placeholder.svg",
+   "placeholder": true,
+   "featured": false,
+   "inStock": true,
+   "description": [
+    "Everything you need to open a purified water business in one package.",
+    "Contact us for the current package price."
+   ],
+   "features": [
+    "Reverse osmosis water purification system",
+    "3,000-litre holding tank",
+    "Full shop branding",
+    "Stainless steel packing table",
+    "Heat gun",
+    "Delivery and installation",
+    "One-year warranty"
+   ],
+   "specs": [
+    [
+     "Includes",
+     "RO system, 3,000-litre tank, branding, table, heat gun"
+    ],
+    [
+     "Service",
+     "Delivery and installation"
+    ]
+   ],
+   "applications": [
+    "New water refilling businesses",
+    "Entrepreneurs"
+   ],
+   "stages": [],
+   "included": [
+    "Reverse osmosis water purification system",
+    "3,000-litre holding tank",
+    "Full shop branding",
+    "Stainless steel packing table",
+    "Heat gun",
+    "Delivery and installation",
+    "One-year warranty"
+   ],
+   "variants": []
+  },
+  {
+   "id": 45,
+   "slug": "water-refill-cooking-oil-atm-combo",
+   "name": "Water Refill + Cooking Oil ATM Combo",
+   "category": "Business Packages",
+   "caption": "Two everyday vending categories in one starter package.",
+   "price": null,
+   "image": "media/placeholder.svg",
+   "placeholder": true,
+   "featured": false,
+   "inStock": true,
+   "description": [
+    "A starter package combining a water refill machine and a cooking oil ATM, giving you two everyday vending categories from one outlet.",
+    "Confirm delivery and installation details when ordering."
+   ],
+   "features": [
+    "Water refill machine",
+    "Cooking oil ATM",
+    "Two everyday vending categories"
+   ],
+   "specs": [
+    [
+     "Includes",
+     "Water refill machine and cooking oil ATM"
+    ]
+   ],
+   "applications": [
+    "Small shops",
+    "Start-up entrepreneurs"
+   ],
+   "stages": [],
+   "included": [
+    "Water refill machine",
+    "Cooking oil ATM"
+   ],
+   "variants": []
+  },
+  {
+   "id": 46,
+   "slug": "stainless-steel-balcony-railings",
+   "name": "Stainless Steel Balcony Railings",
+   "category": "Stainless Steel Fabrication",
+   "caption": "Custom stainless steel balcony railing fabrication.",
+   "price": null,
+   "image": "media/placeholder.svg",
+   "placeholder": true,
+   "featured": false,
+   "inStock": true,
+   "description": [
+    "Custom fabricated stainless steel balcony railings, built to your dimensions and finish for a clean, durable and low-maintenance result."
+   ],
+   "features": [
+    "Custom sizes and designs",
+    "Corrosion-resistant stainless steel",
+    "Low maintenance",
+    "Professional finish"
+   ],
+   "specs": [
+    [
+     "Material",
+     "Stainless steel"
+    ],
+    [
+     "Confirm",
+     "Grade, thickness, dimensions, finish and installation scope"
+    ]
+   ],
+   "applications": [
+    "Homes and apartments",
+    "Commercial and public buildings",
+    "Hotels and offices",
+    "Schools and hospitals",
+    "Factories and workshops"
+   ],
+   "stages": [],
+   "included": [],
+   "variants": []
+  },
+  {
+   "id": 47,
+   "slug": "stainless-steel-guard-rails",
+   "name": "Stainless Steel Guard Rails",
+   "category": "Stainless Steel Fabrication",
+   "caption": "Stainless steel guard rail fabrication.",
+   "price": null,
+   "image": "media/placeholder.svg",
+   "placeholder": true,
+   "featured": false,
+   "inStock": true,
+   "description": [
+    "Strong stainless steel guard rails for stairs, platforms, walkways and public areas."
+   ],
+   "features": [
+    "Strong, corrosion-resistant",
+    "Custom sizes",
+    "Long service life"
+   ],
+   "specs": [
+    [
+     "Material",
+     "Stainless steel"
+    ],
+    [
+     "Confirm",
+     "Grade, thickness, dimensions, finish and installation scope"
+    ]
+   ],
+   "applications": [
+    "Homes and apartments",
+    "Commercial and public buildings",
+    "Hotels and offices",
+    "Schools and hospitals",
+    "Factories and workshops"
+   ],
+   "stages": [],
+   "included": [],
+   "variants": []
+  },
+  {
+   "id": 48,
+   "slug": "stainless-steel-handrails",
+   "name": "Stainless Steel Handrails",
+   "category": "Stainless Steel Fabrication",
+   "caption": "Stainless steel handrail fabrication.",
+   "price": null,
+   "image": "media/placeholder.svg",
+   "placeholder": true,
+   "featured": false,
+   "inStock": true,
+   "description": [
+    "Custom stainless steel handrails for stairs, ramps and corridors, with a smooth, easy-to-clean finish."
+   ],
+   "features": [
+    "Smooth, easy-to-clean finish",
+    "Custom lengths and shapes",
+    "Durable and hygienic"
+   ],
+   "specs": [
+    [
+     "Material",
+     "Stainless steel"
+    ],
+    [
+     "Confirm",
+     "Grade, thickness, dimensions, finish and installation scope"
+    ]
+   ],
+   "applications": [
+    "Homes and apartments",
+    "Commercial and public buildings",
+    "Hotels and offices",
+    "Schools and hospitals",
+    "Factories and workshops"
+   ],
+   "stages": [],
+   "included": [],
+   "variants": []
+  },
+  {
+   "id": 49,
+   "slug": "stainless-steel-transport-tanks",
+   "name": "Stainless Steel Transport Tanks",
+   "category": "Stainless Steel Fabrication",
+   "caption": "Custom stainless steel transport tanks with baffle plates and valves.",
+   "price": null,
+   "image": "media/placeholder.svg",
+   "placeholder": true,
+   "featured": false,
+   "inStock": true,
+   "description": [
+    "Custom stainless steel transport tanks for liquids such as milk, water and other products, made to your size and design.",
+    "Confirm the exact specification and request a quotation."
+   ],
+   "features": [
+    "Custom size and design",
+    "Internal baffle plates, up to nine",
+    "Anti-corrosion treatment and coating",
+    "Breathing valve",
+    "Liquid-recovery valve",
+    "Anti-overflow valve"
+   ],
+   "specs": [
+    [
+     "Baffle plates",
+     "Up to nine"
+    ],
+    [
+     "Fittings",
+     "Breathing, liquid-recovery and anti-overflow valves"
+    ]
+   ],
+   "applications": [
+    "Milk transporters",
+    "Water suppliers",
+    "Dairy cooperatives",
+    "Food and beverage producers"
+   ],
+   "stages": [],
+   "included": [],
+   "variants": []
+  },
+  {
+   "id": 50,
+   "slug": "pp-sediment-filter-cartridges",
    "name": "PP Sediment Filter Cartridges",
    "category": "Filters & Membranes",
    "caption": "Spun polypropylene cartridges that trap sand, rust and suspended particles.",
    "price": null,
    "image": "media/p10.jpg",
+   "placeholder": false,
    "featured": false,
-   "inStock": true
+   "inStock": true,
+   "description": [
+    "A genuine replacement part for RO and water treatment plants. Regular replacement protects your membranes and keeps your water clean."
+   ],
+   "features": [],
+   "specs": [],
+   "applications": [],
+   "stages": [],
+   "included": [],
+   "variants": []
   },
   {
-   "id": 21,
+   "id": 51,
+   "slug": "cartridge-filters-box",
    "name": "Cartridge Filters (Box)",
    "category": "Filters & Membranes",
    "caption": "Boxed replacement cartridges for fast, clean servicing.",
    "price": null,
    "image": "media/p14.jpg",
+   "placeholder": false,
    "featured": false,
-   "inStock": true
+   "inStock": true,
+   "description": [
+    "A genuine replacement part for RO and water treatment plants. Regular replacement protects your membranes and keeps your water clean."
+   ],
+   "features": [],
+   "specs": [],
+   "applications": [],
+   "stages": [],
+   "included": [],
+   "variants": []
   },
   {
-   "id": 22,
+   "id": 52,
+   "slug": "vontron-ro-membranes",
    "name": "Vontron RO Membranes",
    "category": "Filters & Membranes",
    "caption": "High-rejection 4040 reverse osmosis membranes for industrial plants.",
    "price": null,
    "image": "media/p22.jpg",
+   "placeholder": false,
    "featured": true,
-   "inStock": true
+   "inStock": true,
+   "description": [
+    "A genuine replacement part for RO and water treatment plants. Regular replacement protects your membranes and keeps your water clean."
+   ],
+   "features": [],
+   "specs": [],
+   "applications": [],
+   "stages": [],
+   "included": [],
+   "variants": []
   },
   {
-   "id": 23,
+   "id": 53,
+   "slug": "filter-housing-heads",
    "name": "Filter Housing Heads",
    "category": "Filters & Membranes",
    "caption": "Replacement caps and heads for cartridge housings.",
    "price": null,
    "image": "media/p15.jpg",
+   "placeholder": false,
    "featured": false,
-   "inStock": true
+   "inStock": true,
+   "description": [
+    "A genuine replacement part for RO and water treatment plants. Regular replacement protects your membranes and keeps your water clean."
+   ],
+   "features": [],
+   "specs": [],
+   "applications": [],
+   "stages": [],
+   "included": [],
+   "variants": []
   },
   {
-   "id": 24,
+   "id": 54,
+   "slug": "filter-housing-cap",
    "name": "Filter Housing Cap",
    "category": "Filters & Membranes",
    "caption": "Spare white housing cap for standard big-blue filter housings.",
    "price": null,
    "image": "media/p17.jpg",
+   "placeholder": false,
    "featured": false,
-   "inStock": true
+   "inStock": true,
+   "description": [
+    "A genuine replacement part for RO and water treatment plants. Regular replacement protects your membranes and keeps your water clean."
+   ],
+   "features": [],
+   "specs": [],
+   "applications": [],
+   "stages": [],
+   "included": [],
+   "variants": []
   },
   {
-   "id": 25,
+   "id": 55,
+   "slug": "electromagnetic-dosing-pump",
    "name": "Electromagnetic Dosing Pump",
    "category": "Pumps & Dosing",
    "caption": "Accurate metering pump for chlorine, antiscalant and other chemical dosing.",
    "price": null,
    "image": "media/p11.jpg",
+   "placeholder": false,
    "featured": false,
-   "inStock": true
+   "inStock": true,
+   "description": [
+    "Accurate chemical dosing for water treatment plants, helping protect membranes and keep disinfection consistent."
+   ],
+   "features": [],
+   "specs": [],
+   "applications": [],
+   "stages": [],
+   "included": [],
+   "variants": []
   },
   {
-   "id": 26,
+   "id": 56,
+   "slug": "dosing-pump-with-control-head",
    "name": "Dosing Pump with Control Head",
    "category": "Pumps & Dosing",
    "caption": "Adjustable stroke dosing pump for continuous water treatment.",
    "price": null,
    "image": "media/p16.jpg",
+   "placeholder": false,
    "featured": false,
-   "inStock": true
+   "inStock": true,
+   "description": [
+    "Accurate chemical dosing for water treatment plants, helping protect membranes and keep disinfection consistent."
+   ],
+   "features": [],
+   "specs": [],
+   "applications": [],
+   "stages": [],
+   "included": [],
+   "variants": []
   },
   {
-   "id": 27,
+   "id": 57,
+   "slug": "stainless-uv-sterilizer",
    "name": "Stainless UV Sterilizer",
    "category": "UV & Sterilizers",
    "caption": "Stainless steel UV unit that destroys bacteria and viruses without chemicals.",
    "price": null,
    "image": "media/p23.jpg",
+   "placeholder": false,
    "featured": true,
-   "inStock": true
+   "inStock": true,
+   "description": [
+    "Chemical-free disinfection that deactivates bacteria and viruses as water passes through."
+   ],
+   "features": [],
+   "specs": [],
+   "applications": [],
+   "stages": [],
+   "included": [],
+   "variants": []
   },
   {
-   "id": 28,
+   "id": 58,
+   "slug": "uv-sterilizer-with-power-supply",
    "name": "UV Sterilizer with Power Supply",
    "category": "UV & Sterilizers",
    "caption": "Long-life UV lamp assembly with ballast, ready for plug-in installation.",
    "price": null,
    "image": "media/p30.jpg",
+   "placeholder": false,
    "featured": false,
-   "inStock": true
+   "inStock": true,
+   "description": [
+    "Chemical-free disinfection that deactivates bacteria and viruses as water passes through."
+   ],
+   "features": [],
+   "specs": [],
+   "applications": [],
+   "stages": [],
+   "included": [],
+   "variants": []
   },
   {
-   "id": 29,
+   "id": 59,
+   "slug": "frp-pressure-vessels",
    "name": "FRP Pressure Vessels",
    "category": "Valves & Vessels",
    "caption": "Fibreglass softener and filter tanks in a range of sizes.",
    "price": null,
    "image": "media/p25.jpg",
+   "placeholder": false,
    "featured": false,
-   "inStock": true
+   "inStock": true,
+   "description": [
+    "Vessels, valves and fittings used to build and service filtration and softening plants."
+   ],
+   "features": [],
+   "specs": [],
+   "applications": [],
+   "stages": [],
+   "included": [],
+   "variants": []
   },
   {
-   "id": 30,
+   "id": 60,
+   "slug": "manual-control-valve",
    "name": "Manual Control Valve",
    "category": "Valves & Vessels",
    "caption": "Heavy-duty multiport manual valve for backwash and service cycles.",
    "price": null,
    "image": "media/p24.jpg",
+   "placeholder": false,
    "featured": false,
-   "inStock": true
+   "inStock": true,
+   "description": [
+    "Vessels, valves and fittings used to build and service filtration and softening plants."
+   ],
+   "features": [],
+   "specs": [],
+   "applications": [],
+   "stages": [],
+   "included": [],
+   "variants": []
   },
   {
-   "id": 31,
+   "id": 61,
+   "slug": "softener-control-valves",
    "name": "Softener Control Valves",
    "category": "Valves & Vessels",
    "caption": "Pair of control valves with levers for softeners and sand filters.",
    "price": null,
    "image": "media/p26.jpg",
+   "placeholder": false,
    "featured": false,
-   "inStock": true
+   "inStock": true,
+   "description": [
+    "Vessels, valves and fittings used to build and service filtration and softening plants."
+   ],
+   "features": [],
+   "specs": [],
+   "applications": [],
+   "stages": [],
+   "included": [],
+   "variants": []
   },
   {
-   "id": 32,
+   "id": 62,
+   "slug": "multiport-valve",
    "name": "Multiport Valve",
    "category": "Valves & Vessels",
    "caption": "Industrial multiport valve with hand wheel for filter vessels.",
    "price": null,
    "image": "media/p27.jpg",
+   "placeholder": false,
    "featured": false,
-   "inStock": true
+   "inStock": true,
+   "description": [
+    "Vessels, valves and fittings used to build and service filtration and softening plants."
+   ],
+   "features": [],
+   "specs": [],
+   "applications": [],
+   "stages": [],
+   "included": [],
+   "variants": []
   },
   {
-   "id": 33,
+   "id": 63,
+   "slug": "valves-fittings-hose-set",
    "name": "Valves, Fittings & Hose Set",
    "category": "Valves & Vessels",
    "caption": "Assorted valves, fittings and flexible hose for plant installation.",
    "price": null,
    "image": "media/p36.jpg",
+   "placeholder": false,
    "featured": false,
-   "inStock": true
+   "inStock": true,
+   "description": [
+    "Vessels, valves and fittings used to build and service filtration and softening plants."
+   ],
+   "features": [],
+   "specs": [],
+   "applications": [],
+   "stages": [],
+   "included": [],
+   "variants": []
   },
   {
-   "id": 34,
+   "id": 64,
+   "slug": "antiscalant-chemical",
    "name": "Antiscalant Chemical",
    "category": "Chemicals & Accessories",
    "caption": "Antiscalant that protects RO membranes from scale and extends their life.",
    "price": null,
    "image": "media/p06.jpg",
+   "placeholder": false,
    "featured": false,
-   "inStock": true
+   "inStock": true,
+   "description": [
+    "Treatment chemicals and accessories used to operate and monitor water treatment plants."
+   ],
+   "features": [],
+   "specs": [],
+   "applications": [],
+   "stages": [],
+   "included": [],
+   "variants": []
   },
   {
-   "id": 35,
+   "id": 65,
+   "slug": "pressure-gauge",
    "name": "Pressure Gauge",
    "category": "Chemicals & Accessories",
    "caption": "Glycerine-ready pressure gauge for inlet and outlet monitoring.",
    "price": null,
    "image": "media/p21.jpg",
+   "placeholder": false,
    "featured": false,
-   "inStock": true
+   "inStock": true,
+   "description": [
+    "Treatment chemicals and accessories used to operate and monitor water treatment plants."
+   ],
+   "features": [],
+   "specs": [],
+   "applications": [],
+   "stages": [],
+   "included": [],
+   "variants": []
   },
   {
-   "id": 36,
+   "id": 66,
+   "slug": "handheld-inkjet-coding-printer",
    "name": "Handheld Inkjet Coding Printer",
    "category": "Chemicals & Accessories",
    "caption": "Portable printer for batch codes and dates on bottles and packaging.",
    "price": null,
    "image": "media/p32.jpg",
+   "placeholder": false,
    "featured": false,
-   "inStock": true
+   "inStock": true,
+   "description": [
+    "Treatment chemicals and accessories used to operate and monitor water treatment plants."
+   ],
+   "features": [],
+   "specs": [],
+   "applications": [],
+   "stages": [],
+   "included": [],
+   "variants": []
   }
  ]
 }
