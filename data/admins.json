@@ -1,0 +1,13 @@
+{
+ "v": 1,
+ "admins": [
+  {
+   "email": "arphaxad98@gmail.com",
+   "salt": "nEUmyuOktcoLd+00K3674w==",
+   "hash": "nmgU/bJu2Yvn/FJCxNErjcQ4fNNRKboOtU8hPUV3VnA=",
+   "esalt": "S3K7+XNmT+RdT1gFLbMSqQ==",
+   "iv": "uwD4FirhVhbsYkkJ",
+   "enc": "1hb2HaG5Ll8xIQOc+GrlFVjdtZc7hLblK/vc14actkjrHjP0p8B/ixPrZRLwht3nb9JLOlMUe+E/J9bIO34/8e7Uu+tjorN5F4wHzsvjiStrD6kWZVxIfnng8kiYNBcnbq6BQ3jLO6ZaXg83QbaYLda7qkWYPDyevCf3zaYG2VpgIMBUd217RoVy1lcSTMKh1fL1CeCgsF7ZW5TfxXHXZCS6fga0jTJDz5bvDw=="
+  }
+ ]
+}
