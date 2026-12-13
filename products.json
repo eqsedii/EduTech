@@ -1,0 +1,374 @@
+{
+ "categories": [
+  "RO Plants",
+  "Vending & ATMs",
+  "Refill Stations",
+  "Filters & Membranes",
+  "Pumps & Dosing",
+  "UV & Sterilizers",
+  "Valves & Vessels",
+  "Chemicals & Accessories"
+ ],
+ "products": [
+  {
+   "id": 1,
+   "name": "Compact RO Water Purification Plant",
+   "category": "RO Plants",
+   "caption": "Blue FRP pre-treatment vessels, stainless control panel and storage tank in one neat system.",
+   "price": null,
+   "image": "media/p09.jpg",
+   "featured": true,
+   "inStock": true
+  },
+  {
+   "id": 2,
+   "name": "Skid-Mounted RO Plant with Booster Pump",
+   "category": "RO Plants",
+   "caption": "Frame-mounted reverse osmosis unit with flow meters, gauges and a multistage pump.",
+   "price": null,
+   "image": "media/p29.jpg",
+   "featured": true,
+   "inStock": true
+  },
+  {
+   "id": 3,
+   "name": "Stainless Steel RO System",
+   "category": "RO Plants",
+   "caption": "Twin-panel stainless system with vertical multistage pump and filter housings.",
+   "price": null,
+   "image": "media/p34.jpg",
+   "featured": false,
+   "inStock": true
+  },
+  {
+   "id": 4,
+   "name": "Industrial RO Plant, Blue Membrane Housings",
+   "category": "RO Plants",
+   "caption": "High-capacity reverse osmosis train for factories, schools and estates.",
+   "price": null,
+   "image": "media/p13.jpg",
+   "featured": true,
+   "inStock": true
+  },
+  {
+   "id": 5,
+   "name": "Multi-Membrane Industrial RO Unit",
+   "category": "RO Plants",
+   "caption": "Multiple membrane vessels for large daily output and low running cost.",
+   "price": null,
+   "image": "media/p00.jpg",
+   "featured": false,
+   "inStock": true
+  },
+  {
+   "id": 6,
+   "name": "Commercial RO Treatment Line",
+   "category": "RO Plants",
+   "caption": "Complete treatment line with pressure gauges and PVC process piping.",
+   "price": null,
+   "image": "media/p08.jpg",
+   "featured": false,
+   "inStock": true
+  },
+  {
+   "id": 7,
+   "name": "Stainless Panel RO System",
+   "category": "RO Plants",
+   "caption": "Robust RO skid with clear flow indicators, built for daily commercial use.",
+   "price": null,
+   "image": "media/p02.jpg",
+   "featured": false,
+   "inStock": true
+  },
+  {
+   "id": 8,
+   "name": "Softener + RO Combination System",
+   "category": "RO Plants",
+   "caption": "Twin softener tanks feeding a stainless RO skid for hard-water areas.",
+   "price": null,
+   "image": "media/p33.jpg",
+   "featured": false,
+   "inStock": true
+  },
+  {
+   "id": 9,
+   "name": "Twin FRP Softener RO Plant",
+   "category": "RO Plants",
+   "caption": "Installed twin-vessel plant with RO stage and plumbing finished on site.",
+   "price": null,
+   "image": "media/p01.jpg",
+   "featured": false,
+   "inStock": true
+  },
+  {
+   "id": 10,
+   "name": "Large-Scale Water Treatment Installation",
+   "category": "RO Plants",
+   "caption": "Complete plant room install: vessels, RO skid and stainless storage tank.",
+   "price": null,
+   "image": "media/p05.jpg",
+   "featured": false,
+   "inStock": true
+  },
+  {
+   "id": 11,
+   "name": "Outdoor Treatment Skid",
+   "category": "RO Plants",
+   "caption": "Weather-ready filtration skid suited to borehole and municipal water.",
+   "price": null,
+   "image": "media/p04.jpg",
+   "featured": false,
+   "inStock": true
+  },
+  {
+   "id": 12,
+   "name": "Packaged Borehole Treatment Plant",
+   "category": "RO Plants",
+   "caption": "Compact green-vessel plant with pump and filtration for borehole water.",
+   "price": null,
+   "image": "media/p12.jpg",
+   "featured": false,
+   "inStock": true
+  },
+  {
+   "id": 13,
+   "name": "Milk / Water ATM Dispenser",
+   "category": "Vending & ATMs",
+   "caption": "Self-service vending ATM with a bright, branded cabinet. Ideal for fresh milk or water.",
+   "price": null,
+   "image": "media/p03.jpg",
+   "featured": true,
+   "inStock": true
+  },
+  {
+   "id": 14,
+   "name": "Fresh Milk ATM, Front View",
+   "category": "Vending & ATMs",
+   "caption": "Standalone fresh milk vending unit ready for dairy cooperatives and shops.",
+   "price": null,
+   "image": "media/p18.jpg",
+   "featured": false,
+   "inStock": true
+  },
+  {
+   "id": 15,
+   "name": "Fresh Milk ATM, Side View",
+   "category": "Vending & ATMs",
+   "caption": "Weather-tough cabinet designed for outdoor roadside and market sites.",
+   "price": null,
+   "image": "media/p19.jpg",
+   "featured": false,
+   "inStock": true
+  },
+  {
+   "id": 16,
+   "name": "Purified Drinking Water Station",
+   "category": "Refill Stations",
+   "caption": "Branded purified water station with dispensing taps and a clean tiled counter.",
+   "price": null,
+   "image": "media/p20.jpg",
+   "featured": true,
+   "inStock": true
+  },
+  {
+   "id": 17,
+   "name": "Water Refill Station Sink Unit",
+   "category": "Refill Stations",
+   "caption": "Stainless sink-top refill station with branded signage and drainage.",
+   "price": null,
+   "image": "media/p31.jpg",
+   "featured": false,
+   "inStock": true
+  },
+  {
+   "id": 18,
+   "name": "Water Refill Station Counter",
+   "category": "Refill Stations",
+   "caption": "Full counter-style refill outlet for 20L bottles, ready to trade.",
+   "price": null,
+   "image": "media/p35.jpg",
+   "featured": false,
+   "inStock": true
+  },
+  {
+   "id": 19,
+   "name": "Refill Rack with Filtration",
+   "category": "Refill Stations",
+   "caption": "Mini refill system with blue filter housings and a bottle rack.",
+   "price": null,
+   "image": "media/p28.jpg",
+   "featured": false,
+   "inStock": true
+  },
+  {
+   "id": 20,
+   "name": "PP Sediment Filter Cartridges",
+   "category": "Filters & Membranes",
+   "caption": "Spun polypropylene cartridges that trap sand, rust and suspended particles.",
+   "price": null,
+   "image": "media/p10.jpg",
+   "featured": false,
+   "inStock": true
+  },
+  {
+   "id": 21,
+   "name": "Cartridge Filters (Box)",
+   "category": "Filters & Membranes",
+   "caption": "Boxed replacement cartridges for fast, clean servicing.",
+   "price": null,
+   "image": "media/p14.jpg",
+   "featured": false,
+   "inStock": true
+  },
+  {
+   "id": 22,
+   "name": "Vontron RO Membranes",
+   "category": "Filters & Membranes",
+   "caption": "High-rejection 4040 reverse osmosis membranes for industrial plants.",
+   "price": null,
+   "image": "media/p22.jpg",
+   "featured": true,
+   "inStock": true
+  },
+  {
+   "id": 23,
+   "name": "Filter Housing Heads",
+   "category": "Filters & Membranes",
+   "caption": "Replacement caps and heads for cartridge housings.",
+   "price": null,
+   "image": "media/p15.jpg",
+   "featured": false,
+   "inStock": true
+  },
+  {
+   "id": 24,
+   "name": "Filter Housing Cap",
+   "category": "Filters & Membranes",
+   "caption": "Spare white housing cap for standard big-blue filter housings.",
+   "price": null,
+   "image": "media/p17.jpg",
+   "featured": false,
+   "inStock": true
+  },
+  {
+   "id": 25,
+   "name": "Electromagnetic Dosing Pump",
+   "category": "Pumps & Dosing",
+   "caption": "Accurate metering pump for chlorine, antiscalant and other chemical dosing.",
+   "price": null,
+   "image": "media/p11.jpg",
+   "featured": false,
+   "inStock": true
+  },
+  {
+   "id": 26,
+   "name": "Dosing Pump with Control Head",
+   "category": "Pumps & Dosing",
+   "caption": "Adjustable stroke dosing pump for continuous water treatment.",
+   "price": null,
+   "image": "media/p16.jpg",
+   "featured": false,
+   "inStock": true
+  },
+  {
+   "id": 27,
+   "name": "Stainless UV Sterilizer",
+   "category": "UV & Sterilizers",
+   "caption": "Stainless steel UV unit that destroys bacteria and viruses without chemicals.",
+   "price": null,
+   "image": "media/p23.jpg",
+   "featured": true,
+   "inStock": true
+  },
+  {
+   "id": 28,
+   "name": "UV Sterilizer with Power Supply",
+   "category": "UV & Sterilizers",
+   "caption": "Long-life UV lamp assembly with ballast, ready for plug-in installation.",
+   "price": null,
+   "image": "media/p30.jpg",
+   "featured": false,
+   "inStock": true
+  },
+  {
+   "id": 29,
+   "name": "FRP Pressure Vessels",
+   "category": "Valves & Vessels",
+   "caption": "Fibreglass softener and filter tanks in a range of sizes.",
+   "price": null,
+   "image": "media/p25.jpg",
+   "featured": false,
+   "inStock": true
+  },
+  {
+   "id": 30,
+   "name": "Manual Control Valve",
+   "category": "Valves & Vessels",
+   "caption": "Heavy-duty multiport manual valve for backwash and service cycles.",
+   "price": null,
+   "image": "media/p24.jpg",
+   "featured": false,
+   "inStock": true
+  },
+  {
+   "id": 31,
+   "name": "Softener Control Valves",
+   "category": "Valves & Vessels",
+   "caption": "Pair of control valves with levers for softeners and sand filters.",
+   "price": null,
+   "image": "media/p26.jpg",
+   "featured": false,
+   "inStock": true
+  },
+  {
+   "id": 32,
+   "name": "Multiport Valve",
+   "category": "Valves & Vessels",
+   "caption": "Industrial multiport valve with hand wheel for filter vessels.",
+   "price": null,
+   "image": "media/p27.jpg",
+   "featured": false,
+   "inStock": true
+  },
+  {
+   "id": 33,
+   "name": "Valves, Fittings & Hose Set",
+   "category": "Valves & Vessels",
+   "caption": "Assorted valves, fittings and flexible hose for plant installation.",
+   "price": null,
+   "image": "media/p36.jpg",
+   "featured": false,
+   "inStock": true
+  },
+  {
+   "id": 34,
+   "name": "Antiscalant Chemical",
+   "category": "Chemicals & Accessories",
+   "caption": "Antiscalant that protects RO membranes from scale and extends their life.",
+   "price": null,
+   "image": "media/p06.jpg",
+   "featured": false,
+   "inStock": true
+  },
+  {
+   "id": 35,
+   "name": "Pressure Gauge",
+   "category": "Chemicals & Accessories",
+   "caption": "Glycerine-ready pressure gauge for inlet and outlet monitoring.",
+   "price": null,
+   "image": "media/p21.jpg",
+   "featured": false,
+   "inStock": true
+  },
+  {
+   "id": 36,
+   "name": "Handheld Inkjet Coding Printer",
+   "category": "Chemicals & Accessories",
+   "caption": "Portable printer for batch codes and dates on bottles and packaging.",
+   "price": null,
+   "image": "media/p32.jpg",
+   "featured": false,
+   "inStock": true
+  }
+ ]
+}
