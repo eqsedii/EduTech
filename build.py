@@ -1,6 +1,6 @@
 # EduTech site generator. Run: python build.py  (optional - the generated files are already included)
 import json, html
-DOMAIN = "https://YOUR-DOMAIN.com"   # <-- change to your real domain, then rebuild (or edit sitemap.xml/robots.txt by hand)
+DOMAIN = "https://eqsedii.github.io"   # change if you attach a custom domain
 WA = "254790279391"
 PHONE1, PHONE2 = "0790 279391", "0790 902213"
 EMAIL = "edutechaqua@gmail.com"
@@ -95,14 +95,16 @@ def head(title,desc,page,extra=""):
 <noscript><style>#loader{{display:none!important}}.rv{{opacity:1!important;transform:none!important}}</style></noscript>
 {extra}</head>'''
 
+BUBS=''.join(f'<i class="bb" style="left:{x}%;width:{s}px;height:{s}px;animation-delay:{d}s"></i>' for x,s,d in [(8,14,0),(22,22,.8),(38,10,1.6),(55,18,.4),(70,12,1.2),(84,24,.2),(94,10,1.9)])
 def header(page):
     links="".join(f'<a href="{h}" class="{"on" if k==page else ""}">{t}</a>' for h,t,k in NAV)
     return f'''<body class="pg-{page}">
-<div id="loader" class="show" aria-hidden="true"><video muted playsinline preload="auto" src="media/loader.mp4"></video><div class="lbar"><i></i></div></div>
+<div id="loader" class="show" aria-hidden="true">{BUBS}<div class="lwrap"><div class="lcard"><video muted playsinline preload="auto" src="media/loader.mp4"></video></div></div><div class="lbar"><i></i></div><p class="ltxt">Loading<span>.</span><span>.</span><span>.</span></p></div>
 <header id="hd"><div class="wrap hd-in">
 <a href="./" class="brand"><img src="media/icon.png" alt="" width="40" height="40"><span><b>EDUTECH AQUA</b><small>Technical Services</small></span></a>
-<nav id="nav">{links}<a href="{wa("Hello Edutech Aqua, I would like a quote.")}" class="btn btn-wa nav-cta">{WA_SVG}Get a Quote</a></nav>
-<button id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>
+<div class="hd-r"><nav id="nav">{links}<a href="{wa("Hello Edutech Aqua, I would like a quote.")}" class="btn btn-wa nav-cta">{WA_SVG}Get a Quote</a></nav>
+<button id="cartbtn" aria-label="Open cart">{I["cart"]}<b id="cc">0</b></button>
+<button id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button></div>
 </div></header>
 <main>'''
 
@@ -121,8 +123,14 @@ def footer():
 <span class="fl">{I["clock"]}Open 24 hours</span></div>
 </div><div class="copy wrap">&copy; <span id="yr">2026</span> {NAME.title()}. All rights reserved.</div></footer>
 <a id="top" href="#" aria-label="Back to top" class="btn-plain">&#8593;</a>
-<div id="wa-float"><div id="wa-pop"><button id="wa-x" aria-label="Close">&times;</button><b>Chat with us</b><p>Hi! \U0001F44B Need a water treatment plant or spare parts? We reply fast.</p><a href="{wa("Hello Edutech Aqua, I need help with water treatment.")}" class="btn btn-wa">{WA_SVG}Start chat</a></div>
+<div id="wa-float"><div id="wa-pop"><button id="wa-x" aria-label="Close">&times;</button><b>Chat with us</b><p>Need help? We reply fast.</p><a href="{wa("Hello Edutech Aqua, I need help with water treatment.")}" class="btn btn-wa sm">{WA_SVG}Start chat</a></div>
 <a id="wa-btn" href="{wa("Hello Edutech Aqua, I need help with water treatment.")}" aria-label="Chat on WhatsApp">{WA_SVG}</a></div>
+<div id="cov"></div>
+<aside id="cart" aria-label="Shopping cart"><div class="ch"><h3>🛒 Your cart</h3><button id="cx" aria-label="Close cart">&times;</button></div>
+<div id="citems"></div>
+<form id="cform"><div id="ctot"></div><input name="n" placeholder="Your name" required autocomplete="name"><input name="p" type="tel" placeholder="Phone number e.g. 0712345678" required autocomplete="tel" inputmode="tel"><input name="l" placeholder="Location / notes (optional)"><button class="btn btn-wa" type="submit">{WA_SVG}Order on WhatsApp</button><small>You will be taken to WhatsApp with your order ready to send.</small></form></aside>
+<div id="pm" role="dialog" aria-modal="true"><div class="pm-box"><button id="pm-x" aria-label="Close">&times;</button><div class="pm-img"><img id="pm-i" alt=""></div><div class="pm-b"><span class="tag2" id="pm-c"></span><h3 id="pm-n"></h3><p id="pm-d"></p><div class="pm-price" id="pm-p"></div><div class="qty"><button type="button" data-q="-1">&minus;</button><b id="pm-q">1</b><button type="button" data-q="1">+</button></div><div class="pm-btns"><button class="btn btn-primary" id="pm-add" type="button">🛒 Add to cart</button><a class="btn btn-wa" id="pm-wa" href="#">{WA_SVG}Enquire</a></div></div></div></div>
+<div id="toast"></div>
 <canvas id="fx" aria-hidden="true"></canvas>
 <script src="app.js" defer></script></body></html>'''
 
@@ -131,11 +139,11 @@ def local_ld():
 
 def card(p):
     price = f'KES {p["price"]:,}' if p["price"] else "Call for price"
-    msg=f'Hello Edutech Aqua, I am interested in: {p["name"]}. Please share price and availability.'
-    return f'''<article class="card pr" data-cat="{html.escape(p["category"])}" data-name="{html.escape((p["name"]+" "+p["caption"]).lower())}">
-<button class="pimg" data-zoom="{p["image"]}" aria-label="View {html.escape(p["name"])}"><img src="{p["image"]}" alt="{html.escape(p["name"])} - Edutech Aqua" loading="lazy" width="640" height="480"><span class="tag">{html.escape(p["category"])}</span></button>
-<div class="pb"><h3>{html.escape(p["name"])}</h3><p>{html.escape(p["caption"])}</p>
-<div class="prow"><span class="price">{price}</span><a class="btn btn-wa sm" href="{wa(msg)}">{WA_SVG}Enquire</a></div></div></article>'''
+    e=html.escape
+    return f'''<article class="card pr" data-id="{p["id"]}" data-nm="{e(p["name"])}" data-price="{p["price"] or ""}" data-img="{p["image"]}" data-cat="{e(p["category"])}" data-cap="{e(p["caption"])}" data-name="{e((p["name"]+" "+p["caption"]).lower())}">
+<button class="pimg" data-open aria-label="View {e(p["name"])}"><img src="{p["image"]}" alt="{e(p["name"])} - Edutech Aqua" loading="lazy" width="640" height="480"><span class="tag">{e(p["category"])}</span></button>
+<div class="pb"><h3 data-open>{e(p["name"])}</h3><p>{e(p["caption"])}</p>
+<div class="price">{price}</div><button class="btn btn-primary add" type="button">🛒 Add to cart</button></div></article>'''
 
 def cta():
     return f'''<section class="cta"><div class="wrap rv"><h2>Ready for clean, safe water?</h2><p>Talk to our technicians today. Quotes are free and we are open 24 hours.</p>
@@ -173,16 +181,17 @@ feat="".join(card(p) for p in products if p["featured"])
 pages["index"]=head("Edutech Aqua Technical Services | Water Purification Plants & Vending Machines, Ruiru Kenya","Water purification plants, RO systems, water and milk vending machines, refill stations and spare parts in Ruiru, Kenya. Open 24 hours. Call 0790 279391.","home",local_ld())+header("home")+f'''
 <section class="hero"><video autoplay muted loop playsinline poster="media/hero.jpg" preload="auto"><source src="media/hero.mp4" type="video/mp4"></video><div class="veil"></div><canvas id="bub" aria-hidden="true"></canvas>
 <div class="hero-in wrap"><img class="hlogo" src="media/logo.png" alt="Edutech Aqua Technical Services - Water Treatment Solutions" width="700" height="505">
-<p class="lead">Pure water, engineered for Kenya. Purification plants, vending machines and spare parts from one trusted team.</p>
-<div class="btns"><a class="btn btn-primary" href="shop">{I["cart"]}Shop Products</a><a class="btn btn-wa" href="{wa("Hello Edutech Aqua, I would like a quote.")}">{WA_SVG}Chat on WhatsApp</a></div></div>
+<p class="lead">Pure water, engineered for Kenya.<span class="hm"> Purification plants, vending machines and spare parts.</span></p>
+<div class="btns"><a class="btn btn-primary" href="shop">{I["cart"]}Shop Products</a><a class="btn btn-wa" href="{wa("Hello Edutech Aqua, I would like a quote.")}">{WA_SVG}WhatsApp</a></div></div>
+<a class="scroll" href="#start" aria-label="Scroll down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 6 6 6-6"/><path d="m6 13 6 6 6-6"/></svg></a>
 <svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none"><path d="M0 30C240 70 480 -10 720 30s480 40 720 0V60H0z"/></svg></section>
-<div class="marq"><div>{"".join(f"<span>{I['drop']}{t}</span>" for t in ["Reverse Osmosis Plants","Water ATMs","Milk Vending","Refill Stations","UV Sterilisers","Dosing Pumps","Membranes & Filters","24/7 Support"]*2)}</div></div>
+<div class="marq" id="start"><div>{"".join(f"<span>{I['drop']}{t}</span>" for t in ["Reverse Osmosis Plants","Water ATMs","Milk Vending","Refill Stations","UV Sterilisers","Dosing Pumps","Membranes & Filters","24/7 Support"]*2)}</div></div>
 <section class="sec"><div class="wrap"><div class="shead rv"><span class="eyebrow">What we do</span><h2>Complete water treatment solutions</h2><p>From the first water test to the last bolt, we design, supply, install and maintain systems that deliver clean, safe water every day.</p></div>
 <div class="grid g4">{svc_cards(4)}</div><p class="center rv"><a class="btn btn-outline" href="services">View all services</a></p></div></section>
 <section class="sec alt"><div class="wrap stats">
 <div class="stat rv"><b data-n="24">0</b><span>Hours open, every day</span></div><div class="stat rv"><b data-n="{len(products)}" data-s="+">0</b><span>Products in our shop</span></div><div class="stat rv"><b data-n="8">0</b><span>Product categories</span></div><div class="stat rv"><b data-n="100" data-s="%">0</b><span>Focus on clean water</span></div></div></section>
 <section class="sec"><div class="wrap"><div class="shead rv"><span class="eyebrow">Featured</span><h2>Popular machines &amp; parts</h2><p>A taste of what is in stock. Visit the shop for the full range.</p></div>
-<div class="grid g3">{feat}</div><p class="center rv"><a class="btn btn-primary" href="shop">Browse the full shop</a></p></div></section>
+<div class="grid gp">{feat}</div><p class="center rv"><a class="btn btn-primary" href="shop">Browse the full shop</a></p></div></section>
 <section class="sec alt"><div class="wrap two"><div class="rv"><span class="eyebrow">Why Edutech Aqua</span><h2>Built on skill, backed by service</h2>
 <ul class="ticks"><li>Hands-on technicians who build and install plants themselves</li><li>Genuine parts such as Vontron RO membranes and quality valves</li><li>Plants sized to your real daily demand, not guesswork</li><li>After-sales servicing and fast spare parts supply</li><li>Open 24 hours with quick replies on WhatsApp</li></ul><a class="btn btn-primary" href="about">About us</a></div>
 <div class="steps rv"><div><b>1</b><h4>Tell us your need</h4><p>Call or WhatsApp with your water source and daily use.</p></div><div><b>2</b><h4>Get a tailored quote</h4><p>We recommend the right plant and give a clear price.</p></div><div><b>3</b><h4>Install &amp; commission</h4><p>We deliver, set up, test and train your team.</p></div><div><b>4</b><h4>Ongoing support</h4><p>Servicing, repairs and spares whenever you need them.</p></div></div></div></section>
@@ -216,7 +225,7 @@ chips='<button class="chip on" data-c="all">All</button>'+"".join(f'<button clas
 ld='<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@type":"ItemList","itemListElement":[{"@type":"ListItem","position":p["id"],"item":{"@type":"Product","name":p["name"],"description":p["caption"],"image":DOMAIN+"/"+p["image"],"brand":{"@type":"Brand","name":"Edutech Aqua"}}} for p in products]})+'</script>'
 pages["shop"]=head("Shop Water Treatment Machines & Spare Parts | Edutech Aqua","Shop RO plants, milk and water vending machines, refill stations, membranes, filters, UV sterilisers, dosing pumps and valves. Order on WhatsApp.","shop",ld)+header("shop")+hero_small("Shop","Machines, parts and accessories. Tap Enquire to order on WhatsApp")+f'''
 <section class="sec"><div class="wrap"><div class="tools rv"><input id="q" type="search" placeholder="Search products..." aria-label="Search products"><div class="chips">{chips}</div></div>
-<p id="cnt" class="muted"></p><div class="grid g3" id="pgrid">{"".join(card(p) for p in products)}</div><p id="none" class="center muted" hidden>No products match. <a href="{wa("Hello Edutech Aqua, I am looking for a product that is not listed.")}">Ask us on WhatsApp</a>.</p></div></section>
+<p id="cnt" class="muted"></p><div class="grid gp" id="pgrid">{"".join(card(p) for p in products)}</div><p id="none" class="center muted" hidden>No products match. <a href="{wa("Hello Edutech Aqua, I am looking for a product that is not listed.")}">Ask us on WhatsApp</a>.</p></div></section>
 '''+cta()+footer()
 
 # ---------- CONTACT ----------
