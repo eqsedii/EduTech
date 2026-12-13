@@ -199,3 +199,4 @@ a.svl{display:block;color:inherit}.svl .more{display:inline-block;margin-top:12p
 .sd-ico .ico{width:70px;height:70px;margin:0}.sd-ico .ico svg{width:34px;height:34px}
 
 @media(max-width:760px){.ticks.cols{grid-template-columns:1fr}.sdet{grid-template-columns:1fr;padding:22px;gap:12px}.sd-ico .ico{width:56px;height:56px}.pbtns{flex-direction:column;gap:6px}.pbtns .btn{padding:8px 6px;font-size:.78rem}.stab th{width:42%}.phero.sm{padding:104px 0 50px}}
+.oos{position:absolute;right:12px;top:12px;background:#c0392b;color:#fff;font-size:.72rem;padding:4px 12px;border-radius:30px}.oosn{color:#c0392b;font-weight:600}

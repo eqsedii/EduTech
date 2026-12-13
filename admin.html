@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Admin | Edutech Aqua</title><meta name="robots" content="noindex,nofollow">
+<link rel="icon" type="image/png" href="media/icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0a2540;--blue:#0b6bcb;--aqua:#00b4e6;--sky:#e8f6fd;--ink:#1c2b3a;--mut:#5b6b7b;--red:#c0392b;--ok:#1a9d5b}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{font-family:Poppins,system-ui,sans-serif;color:var(--ink);background:var(--navy);font-size:15px;line-height:1.5}
+#bgv{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;opacity:.6;z-index:0;pointer-events:none}
+#login,#app{position:relative;z-index:1}
+button,input,select,textarea{font:inherit;color:inherit}
+.btn{border:0;border-radius:40px;padding:10px 20px;font-weight:600;cursor:pointer;background:var(--blue);color:#fff;transition:.2s;display:inline-flex;gap:8px;align-items:center;justify-content:center}
+.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.btn.g{background:#eef3f7;color:var(--navy)}.btn.r{background:var(--red)}.btn.ok{background:var(--ok)}.btn.sm{padding:6px 14px;font-size:.84rem}
+input[type=text],input[type=email],input[type=password],input[type=number],input[type=url],input[type=search],select,textarea{width:100%;border:2px solid #d5e6f1;border-radius:12px;padding:10px 14px;background:#fff;outline:0;transition:.2s}
+input:focus,select:focus,textarea:focus{border-color:var(--aqua)}textarea{resize:vertical;min-height:84px}
+label{display:block;font-weight:600;font-size:.86rem;color:var(--navy);margin-bottom:14px}label>input,label>select,label>textarea{margin-top:5px;font-weight:400}
+label small{display:block;font-weight:400;color:var(--mut);font-size:.78rem;margin-top:3px}
+/* login */
+#login{min-height:100vh;display:grid;place-items:center;padding:20px}
+.lcard{width:min(420px,100%);background:rgba(255,255,255,.96);border-radius:24px;padding:34px 30px;box-shadow:0 24px 70px rgba(0,0,0,.4)}
+.lcard img{display:block;width:84px;margin:0 auto 14px}.lcard h1{text-align:center;font-size:1.4rem;color:var(--navy)}.lcard p.s{text-align:center;color:var(--mut);margin:4px 0 22px;font-size:.9rem}
+.lcard .btn{width:100%;padding:13px}.err{color:var(--red);font-size:.88rem;text-align:center;min-height:22px;margin-bottom:8px}
+/* app */
+#app{display:none;min-height:100vh}
+.top{position:sticky;top:0;z-index:20;background:rgba(10,37,64,.92);backdrop-filter:blur(8px);color:#fff;padding:10px 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.top img{width:34px}.top b{font-size:1rem}.top .sp{flex:1}.chip2{font-size:.76rem;padding:4px 12px;border-radius:30px;background:#e67e22;color:#fff;display:none}.chip2.on{display:inline-block}
+.tabs{display:flex;gap:6px;padding:14px 18px 0;overflow-x:auto;max-width:1200px;margin:0 auto}
+.tab{border:0;background:rgba(255,255,255,.85);padding:10px 20px;border-radius:14px 14px 0 0;font-weight:600;color:var(--navy);cursor:pointer;white-space:nowrap}.tab.on{background:#fff;color:var(--blue)}
+.panel{display:none;max-width:1200px;margin:0 auto;background:rgba(255,255,255,.96);border-radius:0 18px 18px 18px;padding:22px;margin-bottom:40px;box-shadow:0 20px 60px rgba(0,0,0,.3)}.panel.on{display:block}
+.panel h2{color:var(--navy);font-size:1.25rem;margin-bottom:4px}.panel .sub{color:var(--mut);margin-bottom:16px;font-size:.9rem}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}.tools input,.tools select{flex:1 1 180px;width:auto}
+.row{display:flex;align-items:center;gap:12px;padding:10px;border:1px solid #e3eef6;border-radius:14px;margin-bottom:8px;background:#fff;flex-wrap:wrap}
+.row img{width:64px;height:48px;object-fit:cover;border-radius:8px;background:#eef3f7}.row .nm{flex:1 1 220px;min-width:0}.row .nm b{display:block;font-size:.92rem}.row .nm small{color:var(--mut)}
+.row .pr{width:130px}.row .pr input{padding:7px 10px;border-radius:10px}.row .tg{display:flex;gap:12px;font-size:.8rem}.row .tg label{margin:0;display:flex;gap:5px;align-items:center;font-weight:500}.row .tg input{width:auto;margin:0}
+.row .ac{display:flex;gap:6px}
+.svrow .ico{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--blue),var(--aqua));color:#fff;display:grid;place-items:center;flex:none}.svrow .ico svg{width:22px;height:22px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}.note{background:var(--sky);border-radius:12px;padding:12px 14px;font-size:.86rem;color:var(--navy);margin-bottom:16px}
+.cnt{color:var(--mut);font-size:.84rem;margin-bottom:10px}
+/* modal */
+.mov{position:fixed;inset:0;background:rgba(5,20,40,.7);z-index:50;display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:24px 12px}.mov.on{display:flex}
+.mbox{background:#fff;border-radius:20px;width:min(760px,100%);padding:24px;position:relative}.mbox h3{color:var(--navy);margin-bottom:14px}
+.mfoot{display:flex;gap:10px;justify-content:flex-end;position:sticky;bottom:0;background:#fff;padding-top:12px;border-top:1px solid #e3eef6;margin-top:6px}
+.imgbox{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:14px}.imgbox img{width:150px;height:112px;object-fit:cover;border-radius:12px;background:#eef3f7}
+.chk{display:flex;gap:18px;margin-bottom:14px;flex-wrap:wrap}.chk label{margin:0;display:flex;gap:8px;align-items:center}.chk input{width:auto;margin:0}
+.log{background:#0a2540;color:#bfe9fb;border-radius:12px;padding:12px 14px;font-family:ui-monospace,monospace;font-size:.8rem;min-height:70px;white-space:pre-wrap;margin-top:14px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(30px);background:var(--navy);color:#fff;padding:11px 22px;border-radius:30px;opacity:0;transition:.3s;z-index:99;pointer-events:none;max-width:90%}#toast.on{opacity:1;transform:translateX(-50%)}
+@media(max-width:700px){.g2{grid-template-columns:1fr}.row .pr{width:100%}.panel{padding:16px;border-radius:0 14px 14px 14px}}
+</style></head><body>
+<video id="bgv" autoplay muted loop playsinline poster="media/hero.jpg" preload="auto"><source src="media/hero.mp4" type="video/mp4"></video>
+
+<div id="login"><div class="lcard">
+<img src="media/icon.png" alt=""><h1 id="lt">Admin Sign In</h1><p class="s" id="ls">Edutech Aqua Technical Services</p>
+<form id="lf" autocomplete="on">
+<label>Email<input type="text" id="le" name="email" autocomplete="username" placeholder="you@example.com" required></label>
+<label>Password<input type="password" id="lp" name="password" autocomplete="current-password" placeholder="Password" required></label>
+<div class="err" id="lerr"></div><button class="btn" type="submit" id="lbtn">Sign in</button></form>
+<form id="sf" style="display:none" autocomplete="off">
+<div class="note" style="font-size:.8rem">First-time setup. Create the first admin account. The GitHub details are used only to publish and are stored encrypted with your password.</div>
+<label>Email<input type="text" id="se" placeholder="you@example.com" required></label>
+<div class="g2" style="gap:0 10px"><label>Password<input type="password" id="sp" placeholder="Min 6 characters" required></label><label>Confirm<input type="password" id="sp2" placeholder="Repeat" required></label></div>
+<label>GitHub username<input type="text" id="so" placeholder="your-username" required></label>
+<div class="g2" style="gap:0 10px"><label>Repository<input type="text" id="sr" placeholder="repo-name" required></label><label>Branch<input type="text" id="sb" value="main"></label></div>
+<label>GitHub token<input type="password" id="st" placeholder="github_pat_..." required><small>Fine-grained token, Contents: Read and write, for this repository only.</small></label>
+<div class="err" id="serr"></div><button class="btn" type="submit" id="sbtn">Create admin account</button></form>
+</div></div>
+
+<div id="app">
+<div class="top"><img src="media/icon.png" alt=""><b>Edutech Admin</b><span class="chip2" id="dirty">Unpublished changes</span><span class="sp"></span><span id="who" style="font-size:.8rem;opacity:.8"></span>
+<button class="btn sm" id="topPub">Publish</button><button class="btn sm g" id="out">Sign out</button></div>
+<div class="tabs"><button class="tab on" data-t="products">Products</button><button class="tab" data-t="services">Services</button><button class="tab" data-t="settings">Site Settings</button><button class="tab" data-t="publish">Publish &amp; Admins</button></div>
+
+<section class="panel on" id="t-products"><h2>Products</h2><p class="sub">Add, edit or remove products. Leave the price empty to show no price on the site.</p>
+<div class="tools"><input type="search" id="pq" placeholder="Search products..."><select id="pc"></select><button class="btn" id="addP">+ Add product</button><button class="btn g" id="catB">Categories</button></div>
+<div class="cnt" id="pcnt"></div><div id="plist"></div></section>
+
+<section class="panel" id="t-services"><h2>Services</h2><p class="sub">Services shown on the home page (first 8) and the full Services page.</p>
+<div class="tools"><button class="btn" id="addS">+ Add service</button></div><div id="slist"></div></section>
+
+<section class="panel" id="t-settings"><h2>Site Settings</h2><p class="sub">Contact details used across the whole website: header, footer, contact page, WhatsApp buttons and the cart.</p>
+<div class="g2"><label>WhatsApp number<input type="text" id="s_whatsapp" inputmode="tel"><small>Digits with country code, e.g. 254790279391. A leading 0 is converted to 254.</small></label>
+<label>Phone number 1<input type="text" id="s_phone1" inputmode="tel"><small>Shown on the site, e.g. 0790 279391</small></label>
+<label>Phone number 2 (optional)<input type="text" id="s_phone2" inputmode="tel"><small>Leave empty to hide it everywhere</small></label>
+<label>Email<input type="text" id="s_email"></label>
+<label>Address / location<input type="text" id="s_address"><small>Also used for the map on the contact page</small></label>
+<label>Opening hours text<input type="text" id="s_hours"></label>
+<label>Facebook link<input type="url" id="s_facebook"></label>
+<label>Google Maps link<input type="url" id="s_mapLink"></label></div>
+<div class="note">Changes apply on the live site after you press <b>Publish</b>.</div></section>
+
+<section class="panel" id="t-publish"><h2>Publish &amp; Admins</h2><p class="sub">Your edits are saved as a draft in this browser. Publishing sends them to your GitHub repository, and the website updates about a minute later.</p>
+<div class="note" id="conn"></div>
+<div class="tools"><button class="btn ok" id="pubB">Publish now</button><button class="btn g" id="dlB">Download backup (.json)</button><button class="btn g" id="impB">Import backup</button><button class="btn r" id="disB">Discard draft</button><input type="file" id="impF" accept=".json" hidden></div>
+<div class="log" id="log">Ready.</div>
+<h2 style="margin-top:30px">Admin accounts</h2><p class="sub">A maximum of two admins. Both sign in with their own email and password.</p>
+<div id="alist"></div>
+<div id="aadd" class="g2" style="margin-top:12px"><label>New admin email<input type="text" id="n_e" placeholder="second@example.com"></label><label>Their password<input type="password" id="n_p" placeholder="Min 6 characters"></label></div>
+<div class="tools"><button class="btn" id="aaddB">Add second admin</button></div>
+<h2 style="margin-top:26px">Change my password</h2>
+<div class="g2"><label>New password<input type="password" id="c_p" placeholder="Min 6 characters"></label></div><div class="tools"><button class="btn g" id="cpB">Change password</button></div></section>
+</div>
+
+<div class="mov" id="pm"><div class="mbox"><h3 id="pmT">Product</h3>
+<div class="imgbox"><img id="pi" alt=""><div><input type="file" id="pf" accept="image/*" hidden><button class="btn sm" id="pfb" type="button">Upload image</button> <button class="btn sm g" id="pfr" type="button">Use placeholder</button><small style="display:block;color:#5b6b7b;margin-top:6px">Images are resized automatically.</small></div></div>
+<div class="g2"><label>Name<input type="text" id="p_name"></label><label>Category<select id="p_cat"></select></label>
+<label>Price (KES)<input type="number" id="p_price" min="0" step="1" placeholder="Leave empty for no price"></label><label>Short caption<input type="text" id="p_cap"></label></div>
+<div class="chk"><label><input type="checkbox" id="p_feat"> Featured on home page</label><label><input type="checkbox" id="p_stock"> In stock</label></div>
+<label>Description<textarea id="p_desc" rows="5"></textarea><small>One paragraph per line break (leave a blank line between paragraphs).</small></label>
+<div class="g2"><label>Key features<textarea id="p_feats"></textarea><small>One per line</small></label><label>Ideal for<textarea id="p_use"></textarea><small>One per line</small></label>
+<label>Specifications<textarea id="p_specs"></textarea><small>One per line as Label: value</small></label><label>Treatment stages<textarea id="p_stages"></textarea><small>One per line (optional)</small></label>
+<label>What is included<textarea id="p_inc"></textarea><small>One per line (packages)</small></label><label>Available capacities<textarea id="p_var"></textarea><small>One per line as Capacity: note</small></label></div>
+<div class="mfoot"><button class="btn g" data-close>Cancel</button><button class="btn ok" id="pSave">Save product</button></div></div></div>
+
+<div class="mov" id="sm"><div class="mbox"><h3 id="smT">Service</h3>
+<div class="g2"><label>Title<input type="text" id="s_title"></label><label>Icon<select id="s_icon"></select></label></div>
+<label>Description<textarea id="s_desc" rows="3"></textarea></label>
+<label>Details (bullet points)<textarea id="s_bul" rows="5"></textarea><small>One per line</small></label>
+<label>Related product category<select id="s_cat"></select><small>Adds a "Browse related products" button</small></label>
+<div class="mfoot"><button class="btn g" data-close>Cancel</button><button class="btn ok" id="sSave">Save service</button></div></div></div>
+
+<div class="mov" id="cm"><div class="mbox"><h3>Categories</h3><div id="clist"></div><div class="tools" style="margin-top:10px"><input type="text" id="cnew" placeholder="New category name"><button class="btn" id="cadd">Add</button></div><div class="mfoot"><button class="btn g" data-close>Close</button></div></div></div>
+<div id="toast"></div>
+
+<script>
+var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+function E(s){var d=document.createElement('div');d.textContent=s==null?'':String(s);return d.innerHTML}
+function A(s){return E(s).replace(/"/g,'&quot;')}
+function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){t.classList.remove('on')},2400)}
+var S=null,dirty=false,editP=null,editS=null;
+var DK='eqadm_draft',GK='eqadm_gh';
+var ICONS={drop:'Water drop',cog:'Gear',store:'Store',flask:'Flask',shield:'Shield',wrench:'Wrench',cart:'Cart',truck:'Truck'};
+
+/* ---------- accounts (stored in data/admins.json in the repo) ---------- */
+var IT=210000,ADM=null,ME=null,GH=null;
+function enc(s){return new TextEncoder().encode(s)}
+function tob(b){var a=new Uint8Array(b),s='';for(var i=0;i<a.length;i++)s+=String.fromCharCode(a[i]);return btoa(s)}
+function fromb(s){return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0)})}
+function rnd(n){return tob(crypto.getRandomValues(new Uint8Array(n)))}
+async function base(pw){return crypto.subtle.importKey('raw',enc(pw),'PBKDF2',false,['deriveBits','deriveKey'])}
+async function hashPw(pw,salt){return tob(await crypto.subtle.deriveBits({name:'PBKDF2',salt:fromb(salt),iterations:IT,hash:'SHA-256'},await base(pw),256))}
+async function aesKey(pw,salt){return crypto.subtle.deriveKey({name:'PBKDF2',salt:fromb(salt),iterations:IT,hash:'SHA-256'},await base(pw),{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function mkAdmin(email,pw,cfg){var salt=rnd(16),esalt=rnd(16),iv=rnd(12),k=await aesKey(pw,esalt);
+ var ct=await crypto.subtle.encrypt({name:'AES-GCM',iv:fromb(iv)},k,enc(JSON.stringify(cfg)));
+ return{email:email,salt:salt,hash:await hashPw(pw,salt),esalt:esalt,iv:iv,enc:tob(ct)}}
+async function openAdmin(a,pw){if(await hashPw(pw,a.salt)!==a.hash)return null;try{var k=await aesKey(pw,a.esalt),pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:fromb(a.iv)},k,fromb(a.enc));return JSON.parse(new TextDecoder().decode(pt))}catch(e){return null}}
+async function fetchAdminsPublic(){var r=await fetch('data/admins.json?v='+Date.now(),{cache:'no-store'});if(r.status===404)return{admins:[]};if(!r.ok)throw new Error('http '+r.status);try{var j=await r.json();return j&&j.admins?j:{admins:[]}}catch(e){return{admins:[]}}}
+async function fetchAdminsApi(cfg){var r=await gh(cfg,'data/admins.json','GET');if(r.status===404)return{obj:{v:1,admins:[]},sha:null};return{obj:JSON.parse(decodeURIComponent(escape(atob(r.json.content.replace(/\n/g,''))))),sha:r.json.sha}}
+async function pushAdmins(cfg,obj,sha){var body={message:'Admin: update accounts',content:b64(JSON.stringify(obj,null,1)),branch:cfg.branch};if(sha)body.sha=sha;await gh(cfg,'data/admins.json','PUT',body);ADM=obj}
+function emailOk(e){return /\S+@\S+/.test(e)}
+function normE(e){return e.trim().toLowerCase()}
+
+async function initLogin(){
+ if(!(window.crypto&&crypto.subtle)){$('#lerr').textContent='This page must be opened over https.';return}
+ try{ADM=await fetchAdminsPublic()}catch(e){$('#lerr').textContent='Cannot reach the server. Check your connection and reload.';return}
+ if(!ADM.admins.length){$('#lf').style.display='none';$('#sf').style.display='block';$('#lt').textContent='Create Admin Account'}}
+$('#lf').addEventListener('submit',async function(e){e.preventDefault();var em=normE($('#le').value),pw=$('#lp').value;
+ if(!em||!pw){$('#lerr').textContent='Enter your email and password.';return}
+ $('#lbtn').disabled=true;$('#lbtn').textContent='Signing in...';
+ var a=(ADM.admins||[]).filter(function(x){return x.email===em})[0],cfg=a?await openAdmin(a,pw):null;
+ $('#lbtn').disabled=false;$('#lbtn').textContent='Sign in';
+ if(!cfg){$('#lerr').textContent='Incorrect email or password.';$('#lp').value='';return}
+ start(em,cfg)});
+$('#sf').addEventListener('submit',async function(e){e.preventDefault();var er=$('#serr');er.textContent='';
+ var em=normE($('#se').value),pw=$('#sp').value;
+ if(!emailOk(em)){er.textContent='Enter a valid email.';return}
+ if(pw.length<6){er.textContent='Password must be at least 6 characters.';return}
+ if(pw!==$('#sp2').value){er.textContent='Passwords do not match.';return}
+ var cfg={owner:$('#so').value.trim(),repo:$('#sr').value.trim(),branch:$('#sb').value.trim()||'main',token:$('#st').value.trim()};
+ var b=$('#sbtn');b.disabled=true;b.textContent='Setting up...';
+ try{
+  var rr=await fetch('https://api.github.com/repos/'+cfg.owner+'/'+cfg.repo,{headers:{Authorization:'Bearer '+cfg.token,Accept:'application/vnd.github+json'}});
+  if(!rr.ok)throw new Error('GitHub says '+rr.status+'. Check the username, repository name and token.');
+  var rj=await rr.json();if(rj.permissions&&!rj.permissions.push)throw new Error('This token cannot write to the repository. Give it Contents: Read and write.');
+  var cur=await fetchAdminsApi(cfg);if(cur.obj.admins.length)throw new Error('An admin account already exists. Sign in instead.');
+  var a=await mkAdmin(em,pw,cfg);await pushAdmins(cfg,{v:1,admins:[a]},cur.sha);start(em,cfg)
+ }catch(x){er.textContent=x.message}
+ b.disabled=false;b.textContent='Create admin account'});
+function start(em,cfg){ME=em;GH=cfg;try{sessionStorage.setItem('eqadm',JSON.stringify({email:em,cfg:cfg}))}catch(x){}
+ $('#login').style.display='none';$('#app').style.display='block';$('#who').textContent=em;boot()}
+$('#out').onclick=function(){try{sessionStorage.removeItem('eqadm')}catch(x){}location.reload()};
+(function(){try{var s=JSON.parse(sessionStorage.getItem('eqadm')||'null');if(s&&s.cfg){start(s.email,s.cfg);return}}catch(x){}initLogin()})();
+
+/* ---------- data ---------- */
+async function boot(){
+ var live=null;try{live=await (await fetch('data/site.json?v='+Date.now(),{cache:'no-store'})).json()}catch(e){}
+ var draft=null;try{draft=JSON.parse(localStorage.getItem(DK)||'null')}catch(e){}
+ if(draft){S=draft;dirty=true;toast('Draft restored')}else if(live){S=live}else{S={settings:{},categories:[],products:[],services:[],icons:{},common:{support:[],before:[]}};toast('Could not load data/site.json. Starting empty.')}
+ S.settings=S.settings||{};fillSettings();fillCats();renderP();renderS();mark();connInfo();renderAdmins()}
+function save(){dirty=true;try{localStorage.setItem(DK,JSON.stringify(S))}catch(e){toast('Draft too large for this browser. Publish soon.')}mark()}
+function mark(){$('#dirty').classList.toggle('on',dirty)}
+$$('.tab').forEach(function(t){t.onclick=function(){$$('.tab').forEach(function(x){x.classList.remove('on')});t.classList.add('on');$$('.panel').forEach(function(p){p.classList.remove('on')});$('#t-'+t.dataset.t).classList.add('on')}});
+$('#topPub').onclick=function(){$$('.tab')[3].click();window.scrollTo(0,0)};
+$$('[data-close]').forEach(function(b){b.onclick=function(){b.closest('.mov').classList.remove('on')}});
+function lines(t){return String(t||'').split('\n').map(function(x){return x.trim()}).filter(Boolean)}
+function pairs(t){return lines(t).map(function(l){var i=l.indexOf(':');return i<0?[l,'']:[l.slice(0,i).trim(),l.slice(i+1).trim()]})}
+function slugify(s){return String(s).toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')||'item'}
+function uniq(base,arr){var s=base,n=2;while(arr.some(function(x){return x.slug===s}))s=base+'-'+n++;return s}
+
+/* ---------- settings ---------- */
+var SK=['whatsapp','phone1','phone2','email','address','hours','facebook','mapLink'];
+function fillSettings(){SK.forEach(function(k){$('#s_'+k).value=S.settings[k]==null?'':S.settings[k]})}
+SK.forEach(function(k){$('#s_'+k).addEventListener('input',function(){S.settings[k]=this.value.trim();save()})});
+
+/* ---------- categories ---------- */
+function fillCats(){var o='<option value="all">All categories</option>'+S.categories.map(function(c){return '<option>'+E(c)+'</option>'}).join('');var cur=$('#pc').value;$('#pc').innerHTML=o;if(cur)$('#pc').value=cur;if(!$('#pc').value)$('#pc').value='all'}
+function catList(){$('#clist').innerHTML=S.categories.map(function(c,i){var n=S.products.filter(function(p){return p.category===c}).length;return '<div class="row"><input type="text" value="'+A(c)+'" data-i="'+i+'" class="cren" style="flex:1"><small>'+n+' products</small><button class="btn sm r" data-d="'+i+'"'+(n?' disabled title="Move or delete its products first"':'')+'>Delete</button></div>'}).join('')}
+$('#catB').onclick=function(){catList();$('#cm').classList.add('on')};
+$('#clist').addEventListener('change',function(e){var i=e.target.dataset.i;if(i==null)return;var old=S.categories[i],nv=e.target.value.trim();if(!nv||S.categories.indexOf(nv)>-1&&nv!==old){e.target.value=old;return}S.categories[i]=nv;S.products.forEach(function(p){if(p.category===old)p.category=nv});S.services.forEach(function(s){if(s.category===old)s.category=nv});save();fillCats();renderP();toast('Category renamed')});
+$('#clist').addEventListener('click',function(e){var d=e.target.dataset.d;if(d==null)return;S.categories.splice(d,1);save();catList();fillCats()});
+$('#cadd').onclick=function(){var v=$('#cnew').value.trim();if(!v||S.categories.indexOf(v)>-1)return;S.categories.push(v);$('#cnew').value='';save();catList();fillCats()};
+
+/* ---------- products ---------- */
+function renderP(){var q=$('#pq').value.trim().toLowerCase(),c=$('#pc').value;
+ var list=S.products.filter(function(p){return(c==='all'||p.category===c)&&(!q||(p.name+' '+p.caption).toLowerCase().indexOf(q)>-1)});
+ $('#pcnt').textContent='Showing '+list.length+' of '+S.products.length+' products';
+ $('#plist').innerHTML=list.map(function(p){return '<div class="row" data-id="'+p.id+'"><img src="'+A(p.image)+'" alt=""><div class="nm"><b>'+E(p.name)+'</b><small>'+E(p.category)+'</small></div>'
+ +'<div class="pr"><input type="number" min="0" placeholder="Price KES" value="'+A(p.price||'')+'" data-f="price"></div>'
+ +'<div class="tg"><label><input type="checkbox" data-f="featured"'+(p.featured?' checked':'')+'>Featured</label><label><input type="checkbox" data-f="inStock"'+(p.inStock!==false?' checked':'')+'>In stock</label></div>'
+ +'<div class="ac"><button class="btn sm g" data-e="'+p.id+'">Edit</button><button class="btn sm r" data-x="'+p.id+'">Delete</button></div></div>'}).join('')||'<p class="sub">No products found.</p>'}
+$('#pq').oninput=renderP;$('#pc').onchange=renderP;
+$('#plist').addEventListener('change',function(e){var f=e.target.dataset.f;if(!f)return;var id=+e.target.closest('.row').dataset.id,p=S.products.filter(function(x){return x.id===id})[0];
+ if(f==='price'){var v=parseFloat(e.target.value);p.price=v>0?v:null}else p[f]=e.target.checked;save();toast('Saved to draft')});
+$('#plist').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+ if(b.dataset.e)openP(+b.dataset.e);
+ if(b.dataset.x){var id=+b.dataset.x,p=S.products.filter(function(x){return x.id===id})[0];if(confirm('Delete "'+p.name+'"? This cannot be undone after you publish.')){S.products=S.products.filter(function(x){return x.id!==id});save();renderP()}}});
+$('#addP').onclick=function(){openP(null)};
+var imgData=null;
+function openP(id){var p=id?S.products.filter(function(x){return x.id===id})[0]:null;editP=p;
+ $('#pmT').textContent=p?'Edit product':'Add product';
+ $('#p_cat').innerHTML=S.categories.map(function(c){return '<option>'+E(c)+'</option>'}).join('');
+ var d=p||{name:'',category:S.categories[0],caption:'',price:null,image:'media/placeholder.svg',featured:false,inStock:true,description:[],features:[],applications:[],specs:[],stages:[],included:[],variants:[]};
+ $('#p_name').value=d.name;$('#p_cat').value=d.category;$('#p_price').value=d.price||'';$('#p_cap').value=d.caption;
+ $('#p_feat').checked=!!d.featured;$('#p_stock').checked=d.inStock!==false;
+ $('#p_desc').value=(d.description||[]).join('\n\n');$('#p_feats').value=(d.features||[]).join('\n');$('#p_use').value=(d.applications||[]).join('\n');
+ $('#p_specs').value=(d.specs||[]).map(function(r){return r[0]+': '+r[1]}).join('\n');$('#p_stages').value=(d.stages||[]).join('\n');
+ $('#p_inc').value=(d.included||[]).join('\n');$('#p_var').value=(d.variants||[]).map(function(r){return r[0]+': '+r[1]}).join('\n');
+ imgData=d.image;$('#pi').src=imgData;$('#pm').classList.add('on');$('#pm .mbox').scrollIntoView()}
+$('#pfb').onclick=function(){$('#pf').click()};
+$('#pfr').onclick=function(){imgData='media/placeholder.svg';$('#pi').src=imgData};
+$('#pf').onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var m=1100,w=im.width,h=im.height,k=Math.min(1,m/Math.max(w,h));var c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);imgData=c.toDataURL('image/jpeg',.85);$('#pi').src=imgData};im.src=r.result};r.readAsDataURL(f);this.value=''};
+$('#pSave').onclick=function(){var name=$('#p_name').value.trim();if(!name){toast('Enter a product name');return}
+ var pr=parseFloat($('#p_price').value);
+ var o={name:name,category:$('#p_cat').value,caption:$('#p_cap').value.trim(),price:pr>0?pr:null,image:imgData,placeholder:/placeholder/.test(imgData),featured:$('#p_feat').checked,inStock:$('#p_stock').checked,
+  description:$('#p_desc').value.split(/\n\s*\n/).map(function(x){return x.replace(/\s*\n\s*/g,' ').trim()}).filter(Boolean),
+  features:lines($('#p_feats').value),applications:lines($('#p_use').value),specs:pairs($('#p_specs').value),stages:lines($('#p_stages').value),included:lines($('#p_inc').value),variants:pairs($('#p_var').value)};
+ if(!o.caption)o.caption=name;
+ if(editP){Object.assign(editP,o)}else{var id=S.products.reduce(function(m,p){return Math.max(m,p.id)},0)+1;o.id=id;o.slug=uniq(slugify(name),S.products);o.custom=true;S.products.unshift(o)}
+ save();$('#pm').classList.remove('on');renderP();toast('Product saved to draft. Remember to Publish.')};
+
+/* ---------- services ---------- */
+function renderS(){$('#slist').innerHTML=S.services.map(function(s,i){return '<div class="row svrow"><div class="ico">'+(S.icons[s.icon]||'')+'</div><div class="nm"><b>'+E(s.title)+'</b><small>'+E((s.desc||'').slice(0,90))+'</small></div>'
+ +'<div class="ac"><button class="btn sm g" data-u="'+i+'"'+(i?'':' disabled')+'>&uarr;</button><button class="btn sm g" data-n="'+i+'"'+(i<S.services.length-1?'':' disabled')+'>&darr;</button><button class="btn sm g" data-e="'+i+'">Edit</button><button class="btn sm r" data-x="'+i+'">Delete</button></div></div>'}).join('')||'<p class="sub">No services yet.</p>'}
+$('#slist').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var d=b.dataset,i;
+ if(d.u!=null){i=+d.u;S.services.splice(i-1,0,S.services.splice(i,1)[0]);save();renderS()}
+ else if(d.n!=null){i=+d.n;S.services.splice(i+1,0,S.services.splice(i,1)[0]);save();renderS()}
+ else if(d.e!=null)openS(+d.e);
+ else if(d.x!=null){i=+d.x;if(confirm('Delete "'+S.services[i].title+'"?')){S.services.splice(i,1);save();renderS()}}});
+$('#addS').onclick=function(){openS(null)};
+$('#s_icon').innerHTML=Object.keys(ICONS).map(function(k){return '<option value="'+k+'">'+ICONS[k]+'</option>'}).join('');
+function openS(i){editS=i;var s=i==null?{title:'',icon:'drop',desc:'',bullets:[],category:''}:S.services[i];
+ $('#smT').textContent=i==null?'Add service':'Edit service';$('#s_title').value=s.title;$('#s_icon').value=s.icon;$('#s_desc').value=s.desc;$('#s_bul').value=(s.bullets||[]).join('\n');
+ $('#s_cat').innerHTML='<option value="">None</option>'+S.categories.map(function(c){return '<option>'+E(c)+'</option>'}).join('');$('#s_cat').value=s.category||'';$('#sm').classList.add('on')}
+$('#sSave').onclick=function(){var t=$('#s_title').value.trim();if(!t){toast('Enter a service title');return}
+ var o={title:t,icon:$('#s_icon').value,desc:$('#s_desc').value.trim(),bullets:lines($('#s_bul').value),category:$('#s_cat').value};
+ if(editS==null){o.slug=uniq(slugify(t),S.services);S.services.push(o)}else Object.assign(S.services[editS],o);
+ save();$('#sm').classList.remove('on');renderS();toast('Service saved to draft. Remember to Publish.')};
+
+/* ---------- publish ---------- */
+function log(m){$('#log').textContent=m}
+function b64(str){return btoa(unescape(encodeURIComponent(str)))}
+async function gh(g,path,method,body){var r=await fetch('https://api.github.com/repos/'+g.owner+'/'+g.repo+'/contents/'+path+(method==='GET'?'?ref='+encodeURIComponent(g.branch)+'&v='+Date.now():''),{method:method,cache:'no-store',headers:{Authorization:'Bearer '+g.token,Accept:'application/vnd.github+json','Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});
+ var j=await r.json().catch(function(){return{}});if(!r.ok&&!(method==='GET'&&r.status===404)){throw new Error((j.message||r.status)+' ('+path+')')}return{status:r.status,json:j}}
+function connInfo(){$('#conn').innerHTML='Connected to <b>'+E(GH.owner)+'/'+E(GH.repo)+'</b> (branch '+E(GH.branch)+'). Signed in as <b>'+E(ME)+'</b>.'}
+$('#pubB').onclick=async function(){var g=GH;var btn=this;btn.disabled=true;var out='';
+ try{
+  var imgs=S.products.filter(function(p){return /^data:/.test(p.image)});
+  for(var i=0;i<imgs.length;i++){var p=imgs[i],path='media/uploads/'+p.slug+'-'+Date.now()+'.jpg';out+='Uploading image '+(i+1)+'/'+imgs.length+': '+p.name+'\n';log(out);
+   await gh(g,path,'PUT',{message:'Admin: add image for '+p.name,content:p.image.split(',')[1],branch:g.branch});p.image=path;p.placeholder=false}
+  out+='Publishing site data...\n';log(out);
+  var cur=await gh(g,'data/site.json','GET');var body={message:'Admin: update site content',content:b64(JSON.stringify(S,null,1)),branch:g.branch};if(cur.status!==404&&cur.json.sha)body.sha=cur.json.sha;
+  await gh(g,'data/site.json','PUT',body);
+  dirty=false;try{localStorage.removeItem(DK)}catch(e){}mark();renderP();
+  out+='\nPublished. The live site updates in about 1 minute.';log(out);toast('Published')
+ }catch(err){out+='\nFailed: '+err.message+'\nIf this says Bad credentials, the GitHub token has expired. Create a new token and ask the other admin or reset the account (see the guide).';log(out);save()}
+ btn.disabled=false};
+$('#dlB').onclick=function(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:'application/json'}));a.download='site.json';a.click()};
+$('#impB').onclick=function(){$('#impF').click()};
+$('#impF').onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var d=JSON.parse(r.result);if(!d.products||!d.services)throw 0;S=d;fillSettings();fillCats();renderP();renderS();save();toast('Backup imported to draft')}catch(e){toast('That is not a valid site.json')}};r.readAsText(f);this.value=''};
+$('#disB').onclick=function(){if(!confirm('Discard all unpublished changes and reload the live data?'))return;try{localStorage.removeItem(DK)}catch(e){}location.reload()};
+
+/* ---------- admin management (max 2) ---------- */
+async function renderAdmins(){try{var c=await fetchAdminsApi(GH);ADM=c.obj;
+ $('#alist').innerHTML=c.obj.admins.map(function(a){var me=a.email===ME;return '<div class="row"><div class="nm"><b>'+E(a.email)+'</b><small>'+(me?'You':'Admin')+'</small></div>'+(me?'':'<button class="btn sm r" data-rm="'+A(a.email)+'">Remove</button>')+'</div>'}).join('');
+ $('#aadd').style.display=$('#aaddB').style.display=c.obj.admins.length>=2?'none':'';
+ }catch(e){$('#alist').innerHTML='<p class="sub">Could not load admins: '+E(e.message)+'</p>'}}
+$('#alist').addEventListener('click',async function(e){var em=e.target.dataset.rm;if(!em||!confirm('Remove '+em+'?'))return;
+ try{var c=await fetchAdminsApi(GH);c.obj.admins=c.obj.admins.filter(function(a){return a.email!==em});await pushAdmins(GH,c.obj,c.sha);toast('Admin removed');renderAdmins()}catch(x){toast(x.message)}});
+$('#aaddB').onclick=async function(){var em=normE($('#n_e').value),pw=$('#n_p').value;if(!emailOk(em)||pw.length<6){toast('Enter a valid email and a password of 6+ characters');return}
+ this.disabled=true;try{var c=await fetchAdminsApi(GH);if(c.obj.admins.length>=2)throw new Error('Maximum of two admins reached');if(c.obj.admins.some(function(a){return a.email===em}))throw new Error('That email is already an admin');
+  c.obj.admins.push(await mkAdmin(em,pw,GH));await pushAdmins(GH,c.obj,c.sha);$('#n_e').value=$('#n_p').value='';toast('Admin added');renderAdmins()}catch(x){toast(x.message)}this.disabled=false};
+$('#cpB').onclick=async function(){var pw=$('#c_p').value;if(pw.length<6){toast('Use at least 6 characters');return}
+ this.disabled=true;try{var c=await fetchAdminsApi(GH),i=c.obj.admins.findIndex(function(a){return a.email===ME});c.obj.admins[i]=await mkAdmin(ME,pw,GH);await pushAdmins(GH,c.obj,c.sha);$('#c_p').value='';toast('Password changed')}catch(x){toast(x.message)}this.disabled=false};
+</script></body></html>

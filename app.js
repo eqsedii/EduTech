@@ -1,4 +1,5 @@
 (function(){
+window.EQ=window.EQ||{};var WAN='254790279391';
 var $=function(s,c){return(c||document).querySelector(s)},$$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
 var L=$('#loader'),LV=$('video',L),seen=false;try{seen=sessionStorage.getItem('eq')}catch(e){}
 function showL(ms,cb){L.style.setProperty('--d',ms+'ms');L.classList.remove('show');void L.offsetWidth;L.classList.add('show');try{LV.currentTime=0;LV.play()}catch(e){}setTimeout(cb,ms)}
@@ -35,10 +36,12 @@ var fx=$('#fx'),fc=fx.getContext('2d'),rps=[];function fr(){fx.width=innerWidth;
 addEventListener('pointerdown',function(e){rps.push({x:e.clientX,y:e.clientY,r:4,a:.6})});
 (function f(){fc.clearRect(0,0,fx.width,fx.height);rps=rps.filter(function(p){return p.a>0.02});rps.forEach(function(p){p.r+=3;p.a*=.94;fc.beginPath();fc.arc(p.x,p.y,p.r,0,7);fc.strokeStyle='rgba(0,180,230,'+p.a+')';fc.lineWidth=2;fc.stroke();fc.beginPath();fc.arc(p.x,p.y,p.r*.6,0,7);fc.stroke()});requestAnimationFrame(f)})();
 // shop filter
-var g=$('#pgrid');if(g){var cards=$$('.pr',g),q=$('#q'),cat='all',cn=$('#cnt'),no=$('#none');
- function ap(){var s=q.value.trim().toLowerCase(),n=0;cards.forEach(function(c){var ok=(cat==='all'||c.dataset.cat===cat)&&(!s||c.dataset.name.indexOf(s)>-1);c.classList.toggle('hide',!ok);if(ok){n++;c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop')}});cn.textContent='Showing '+n+' of '+cards.length+' products';no.hidden=n>0}
- q.addEventListener('input',ap);$$('.chip').forEach(function(c){c.addEventListener('click',function(){$$('.chip').forEach(function(z){z.classList.remove('on')});c.classList.add('on');cat=c.dataset.c;ap()})});
- var h=decodeURIComponent((location.hash||'').slice(1));if(h){var m=$$('.chip').filter(function(z){return z.dataset.c===h})[0];if(m)m.click();else ap()}else ap()}
+var g=$('#pgrid');if(g){var q=$('#q'),cat='all',cn=$('#cnt'),no=$('#none');
+ function ap(){var cards=$$('.pr',g),s=q.value.trim().toLowerCase(),n=0;cards.forEach(function(c){var ok=(cat==='all'||c.dataset.cat===cat)&&(!s||c.dataset.name.indexOf(s)>-1);c.classList.toggle('hide',!ok);if(ok){n++;c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop')}});cn.textContent='Showing '+n+' of '+cards.length+' products';no.hidden=n>0}
+ q.addEventListener('input',ap);
+ $('.chips').addEventListener('click',function(e){var c=e.target.closest('.chip');if(!c)return;$$('.chip').forEach(function(z){z.classList.remove('on')});c.classList.add('on');cat=c.dataset.c;ap()});
+ function fh(){cat='all';var h=decodeURIComponent((location.hash||'').slice(1));if(h){var m=$$('.chip').filter(function(z){return z.dataset.c===h})[0];if(m)m.click();else ap()}else ap()}
+ fh();window.EQ.shop=fh}
 // lightbox
 var lb=document.createElement('div');lb.id='lb';lb.innerHTML='<button aria-label="Close">&times;</button><img alt="">';document.body.appendChild(lb);
 document.addEventListener('click',function(e){var z=e.target.closest('[data-zoom]');if(z){$('img',lb).src=z.dataset.zoom;lb.classList.add('on')}else if(lb.classList.contains('on')&&(e.target===lb||e.target.tagName==='BUTTON'))lb.classList.remove('on')});
@@ -48,7 +51,7 @@ var wp=$('#wa-pop'),wd=false;try{wd=sessionStorage.getItem('eqwa')}catch(e){}
 if(!wd)setTimeout(function(){wp.classList.add('on');try{sessionStorage.setItem('eqwa','1')}catch(e){}setTimeout(function(){wp.classList.remove('on')},7000)},25000);$('#wa-x').onclick=function(){wp.classList.remove('on')};
 $('#wa-btn').addEventListener('click',function(){wp.classList.remove('on')});
 // contact form -> whatsapp
-var f=$('#cf');if(f)f.addEventListener('submit',function(e){e.preventDefault();var d=new FormData(f),m='Hello Edutech Aqua,\nName: '+d.get('n')+'\nPhone: '+d.get('p')+'\nInterested in: '+d.get('s')+'\n'+d.get('m');showL(1500,function(){location.href='https://wa.me/254790279391?text='+encodeURIComponent(m)})});
+var f=$('#cf');if(f)f.addEventListener('submit',function(e){e.preventDefault();var d=new FormData(f),m='Hello Edutech Aqua,\nName: '+d.get('n')+'\nPhone: '+d.get('p')+'\nInterested in: '+d.get('s')+'\n'+d.get('m');showL(1500,function(){location.href='https://wa.me/'+WAN+'?text='+encodeURIComponent(m)})});
 
 // ===== cart =====
 var CK='eqcart',cart=[];try{cart=JSON.parse(localStorage.getItem(CK)||'[]')}catch(e){}
@@ -73,7 +76,7 @@ cf.addEventListener('submit',function(e){e.preventDefault();var d=new FormData(c
  var T=totals(),m='*NEW ORDER - Edutech Aqua*\n\n*Customer*\nName: '+d.get('n')+'\nPhone: '+ph+(d.get('l')?'\nLocation/Notes: '+d.get('l'):'')+'\n\n*Items*\n';
  cart.forEach(function(x,i){m+=(i+1)+'. '+x.name+'\n   Qty: '+x.qty+(x.price?' x '+fm(x.price)+' = '+fm(x.price*x.qty):' - price to be confirmed')+'\n'});
  m+='\n*Total:* '+(T.t?fm(T.t):'To be confirmed')+(T.u&&T.t?' (+ '+T.u+' item(s) priced on request)':'')+'\n\nPlease confirm availability and delivery.';
- closeC();showL(1700,function(){cart=[];sv();location.href='https://wa.me/254790279391?text='+encodeURIComponent(m)})});
+ closeC();showL(1700,function(){cart=[];sv();location.href='https://wa.me/'+WAN+'?text='+encodeURIComponent(m)})});
 // add buttons on cards
 document.addEventListener('click',function(e){var a=e.target.closest('.pr .add');if(a){add(pdata(a.closest('.pr')),1)}});
 // product detail page
@@ -81,6 +84,7 @@ var pd=$('.pdt');if(pd){var dq=1,dqe=$('#d-q');
  $('#d-m').onclick=function(){dq=Math.max(1,dq-1);dqe.textContent=dq};$('#d-p').onclick=function(){dq++;dqe.textContent=dq};
  $('#d-add').onclick=function(){add({id:pd.dataset.id,name:pd.dataset.nm,price:pd.dataset.price?+pd.dataset.price:0,img:pd.dataset.img},dq);setTimeout(openC,350)}}
 addEventListener('keydown',function(e){if(e.key==='Escape'){closeC()}});
+window.EQ.add=add;window.EQ.openC=openC;window.EQ.setWA=function(n){WAN=n};window.EQ.obs=function(r){$$('.rv',r).forEach(function(e){io.observe(e)})};window.EQ.ui=ui;
 ui();
 var y=$('#yr');if(y)y.textContent=new Date().getFullYear();
 })();

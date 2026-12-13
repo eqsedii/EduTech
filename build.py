@@ -103,7 +103,7 @@ def footer():
 <form id="cform"><div id="ctot"></div><input name="n" placeholder="Your name" required autocomplete="name"><input name="p" type="tel" placeholder="Phone number e.g. 0712345678" required autocomplete="tel" inputmode="tel"><input name="l" placeholder="Location / notes (optional)"><button class="btn btn-wa" type="submit">{WA_SVG}Order on WhatsApp</button><small>You will be taken to WhatsApp with your order ready to send.</small></form></aside>
 <div id="toast"></div>
 <canvas id="fx" aria-hidden="true"></canvas>
-<script src="app.js" defer></script></body></html>'''
+<script src="app.js" defer></script><script src="live.js" defer></script></body></html>'''
 
 def local_ld():
     return '<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@type":"LocalBusiness","name":NAME.title(),"description":"Water purification plants, reverse osmosis systems, water and milk vending machines, refill stations and spare parts.","url":DOMAIN+"/","telephone":"+254790279391","email":EMAIL,"image":DOMAIN+"/media/hero.jpg","logo":DOMAIN+"/media/logo.png","openingHours":"Mo-Su 00:00-23:59","address":{"@type":"PostalAddress","streetAddress":"Kihunguro Shell Petrol Station","addressLocality":"Ruiru","addressCountry":"KE"},"sameAs":[FB]})+'</script>'
@@ -184,9 +184,9 @@ pages["index"]=head("Edutech Aqua Technical Services | Water Purification Plants
 <svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none"><path d="M0 30C240 70 480 -10 720 30s480 40 720 0V60H0z"/></svg></section>
 <div class="marq" id="start"><div>{"".join(f"<span>{I['drop']}{t}</span>" for t in ["Reverse Osmosis Plants","Water ATMs","Milk Vending","Cooking Oil ATMs","Refill Stations","Dairy Processing","Stainless Fabrication","Membranes & Filters","24/7 Support"]*2)}</div></div>
 <section class="sec"><div class="wrap"><div class="shead rv"><span class="eyebrow">Featured</span><h2>Popular machines &amp; parts</h2><p>Tap any product to see its full details, features and specifications.</p></div>
-<div class="grid gp">{feat}</div><p class="center rv"><a class="btn btn-primary" href="shop">Browse the full shop</a></p></div></section>
+<div class="grid gp" id="feat-grid">{feat}</div><p class="center rv"><a class="btn btn-primary" href="shop">Browse the full shop</a></p></div></section>
 <section class="sec alt"><div class="wrap"><div class="shead rv"><span class="eyebrow">What we do</span><h2>Complete water treatment &amp; equipment solutions</h2><p>From the first water test to the last bolt, we design, supply, install and maintain water, milk, oil and stainless steel systems.</p></div>
-<div class="grid g4">{svc_cards(8)}</div><p class="center rv"><a class="btn btn-outline" href="services">View all services</a></p></div></section>
+<div class="grid g4" id="svc-grid">{svc_cards(8)}</div><p class="center rv"><a class="btn btn-outline" href="services">View all services</a></p></div></section>
 <section class="sec"><div class="wrap stats">
 <div class="stat rv"><b data-n="24">0</b><span>Hours open, every day</span></div><div class="stat rv"><b data-n="{len(products)}" data-s="+">0</b><span>Products in our shop</span></div><div class="stat rv"><b data-n="{len(CATS)}">0</b><span>Product categories</span></div><div class="stat rv"><b data-n="100" data-s="%">0</b><span>Focus on clean water</span></div></div></section>
 <section class="sec alt"><div class="wrap two"><div class="rv"><span class="eyebrow">Why Edutech Aqua</span><h2>Built on skill, backed by service</h2>
@@ -212,7 +212,7 @@ pages["about"]=head("About Us | Edutech Aqua Technical Services, Ruiru","Learn a
 
 # ---------- SERVICES ----------
 pages["services"]=head("Services | RO Plants, Vending ATMs, Dairy Equipment, Fabrication & Servicing | Edutech Aqua","RO plants, water and milk vending machines, cooking oil and kerosene ATMs, refill stations, dairy processing, stainless steel fabrication, servicing and spare parts in Ruiru, Kenya.","services")+header("services")+hero_small("Our Services","Everything you need for safe, reliable water")+f'''
-<section class="sec"><div class="wrap"><div class="shead rv"><span class="eyebrow">Overview</span><h2>Everything we do</h2><p>Select a service to jump to the full details.</p></div><div class="grid g4">{svc_cards()}</div></div></section>
+<section class="sec"><div class="wrap"><div class="shead rv"><span class="eyebrow">Overview</span><h2>Everything we do</h2><p>Select a service to jump to the full details.</p></div><div class="grid g4" id="svc-ov">{svc_cards()}</div></div></section>
 <section class="sec alt"><div class="wrap sdets">{svc_details()}</div></section>
 <section class="sec alt"><div class="wrap two"><div class="rv imgs"><img src="media/p13.jpg" alt="Industrial RO plant" loading="lazy"><img src="media/p03.jpg" alt="Vending ATM" loading="lazy"></div>
 <div class="rv"><span class="eyebrow">Who we serve</span><h2>Solutions for every setting</h2><ul class="ticks"><li>Homes and apartments</li><li>Schools, colleges and hospitals</li><li>Bottled water and juice producers</li><li>Dairy cooperatives and milk sellers</li><li>Shops selling cooking oil or kerosene</li><li>Builders needing stainless steel railings</li><li>Hotels, restaurants and offices</li><li>Entrepreneurs opening a refill station</li></ul><a class="btn btn-wa" href="{wa("Hello Edutech Aqua, I would like to discuss a water project.")}">{WA_SVG}Discuss your project</a></div></div></section>
@@ -233,7 +233,7 @@ pages["contact"]=head("Contact Us | Edutech Aqua Technical Services, Ruiru","Cal
 <a href="{wa("Hello Edutech Aqua!")}" class="card ci tilt">{WA_SVG}<span><b>WhatsApp</b>+254 790 279391</span></a>
 <a href="mailto:{EMAIL}" class="card ci tilt">{I["mail"]}<span><b>Email</b>{EMAIL}</span></a>
 <a href="{MAP_SHORT}" class="card ci tilt">{I["pin"]}<span><b>Visit us</b>Ruiru, Kihunguro Shell Petrol Station</span></a>
-<div class="card ci">{I["clock"]}<span><b>Hours</b>Open 24 hours, every day</span></div></div></div>
+<div class="card ci">{I["clock"]}<span><b>Hours</b>Open 24 hours</span></div></div></div>
 <form id="cf" class="card form rv"><h3>Send a quick message</h3><label>Your name<input name="n" required autocomplete="name"></label><label>Phone<input name="p" type="tel" autocomplete="tel"></label>
 <label>I am interested in<select name="s"><option>RO / Purification Plant</option><option>Water or Milk Vending Machine</option><option>Cooking Oil or Kerosene ATM</option><option>Dairy Processing Equipment</option><option>Stainless Steel Fabrication</option><option>Refill Station</option><option>Spare Parts</option><option>Servicing &amp; Repairs</option><option>Other</option></select></label>
 <label>Message<textarea name="m" rows="4" required></textarea></label><button class="btn btn-wa" type="submit">{WA_SVG}Send via WhatsApp</button><small>Your message opens in WhatsApp so we can reply quickly.</small></form></div></section>
@@ -277,6 +277,23 @@ def product_page(p):
 for p in products: pages["product-"+p["slug"]]=product_page(p)
 
 pages["404"]=head("Page not found | Edutech Aqua","Page not found","404")+header("404")+f'<section class="sec"><div class="wrap center"><h1 class="big">404</h1><h2>This page ran dry</h2><p>The page you are looking for does not exist.</p><a class="btn btn-primary" href="./">Back home</a></div></section>'+footer()
+
+
+# ---------- generic product shell (for products added in admin) ----------
+pages["product"]=head("Product | Edutech Aqua Technical Services","Product details from Edutech Aqua, Ruiru, Kenya.","product",'<meta name="robots" content="noindex">')+header("shop")+'<section class="sec"><div class="wrap center"><p class="muted">Loading product...</p></div></section>'+cta()+footer()
+
+# ---------- data/site.json (read by the website AND edited by admin.html) ----------
+import os
+os.makedirs("data",exist_ok=True)
+services=[{"slug":sl,"icon":i,"title":t,"desc":d,"bullets":b,"category":c or ""} for (i,sl,t,d,b,c) in SERV]
+site={"version":1,
+ "settings":{"whatsapp":WA,"phone1":PHONE1,"phone2":PHONE2,"email":EMAIL,"address":"Ruiru, Kihunguro Shell Petrol Station","hours":"Open 24 hours","facebook":FB,"mapLink":MAP_SHORT},
+ "categories":CATS,
+ "products":[dict(p,custom=False) for p in products],
+ "services":services,
+ "common":{"support":[list(x) for x in pdata.COMMON_SUPPORT],"before":["Confirm current price and stock for your model","Ask for dimensions, power requirements and output capacity","Confirm accessories, filters, pumps and fittings included","Ask whether a water test is needed to pick the right configuration","Confirm delivery, installation and commissioning scope","Confirm the warranty period and what it covers"]},
+ "icons":{k:v for k,v in I.items()}}
+json.dump(site,open("data/site.json","w"),indent=1)
 
 for k,v in pages.items(): open(f"{k}.html","w").write(v)
 urls=["","about","services","shop","contact"]+["product-"+p["slug"] for p in products]
