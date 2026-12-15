@@ -68,6 +68,44 @@ async function sendCode(env, to, code) {
   if (!r.ok) throw new Error('mail ' + r.status);
 }
 
+
+/* ---- map link -> embedded map ---- */
+const MAPHOST = /^(maps\.app\.goo\.gl|goo\.gl|(www\.)?google\.[a-z.]+|maps\.google\.[a-z.]+)$/;
+function coordsFrom(t) {
+  const m = String(t).match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/) || String(t).match(/@(-?\d+\.\d+),(-?\d+\.\d+)/) || String(t).match(/[?&](?:q|ll|center)=(-?\d+\.\d+)(?:,|%2C)(-?\d+\.\d+)/i);
+  return m ? m[1] + ',' + m[2] : null;
+}
+const embedOf = (q) => 'https://maps.google.com/maps?q=' + encodeURIComponent(q) + '&z=16&output=embed';
+async function resolveMap(link) {
+  let u; try { u = new URL(link); } catch (e) { return null; }
+  if (u.protocol !== 'https:' || !MAPHOST.test(u.hostname)) return null;
+  let c = coordsFrom(link); if (c) return embedOf(c);
+  try {
+    const r = await fetch(link, { redirect: 'follow', headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36', 'Accept-Language': 'en' } });
+    let fin = r.url;
+    try { const f = new URL(fin); if (/consent\./.test(f.hostname) && f.searchParams.get('continue')) fin = f.searchParams.get('continue'); } catch (e) {}
+    c = coordsFrom(fin) || coordsFrom(decodeURIComponent(fin));
+    if (!c) { const body = (await r.text()).slice(0, 400000); c = coordsFrom(body); }
+    if (c) return embedOf(c);
+    const pl = fin.match(/\/place\/([^/@?]+)/);
+    if (pl) return embedOf(decodeURIComponent(pl[1].replace(/\+/g, ' ')));
+  } catch (e) {}
+  return null;
+}
+async function applyMap(s) {
+  const raw = String(s.mapEmbedRaw || '').trim();
+  if (raw) {
+    const m = raw.match(/src\s*=\s*["']([^"']+)["']/i), u = (m ? m[1] : raw).replace(/&amp;/g, '&');
+    if (/^https:\/\/(www\.google\.com\/maps\/embed\?|maps\.google\.com\/maps\?)/.test(u)) { s.mapEmbed = u; return ''; }
+    return 'The map embed code was not recognised, so the map was not changed.';
+  }
+  if (!s.mapLink) { delete s.mapEmbed; delete s.mapEmbedFor; return ''; }
+  if (s.mapEmbed && s.mapEmbedFor === s.mapLink) return '';
+  const e = await resolveMap(s.mapLink);
+  if (e) { s.mapEmbed = e; s.mapEmbedFor = s.mapLink; return ''; }
+  return 'Published, but the map on the Contact page could not read that link. Paste the map embed code in the box below it.';
+}
+
 async function mirror(env, site) {
   if (!env.GITHUB_TOKEN) return;
   const base = `https://api.github.com/repos/${env.GITHUB_OWNER}/${env.GITHUB_REPO}/contents/data/site.json`;
@@ -170,10 +208,12 @@ export default {
             p.image = url.origin + '/' + id; p.placeholder = false;
           }
         }
+        site.settings = site.settings || {};
+        const warn = await applyMap(site.settings);
         site.publishedAt = new Date().toISOString();
         await env.EQ.put('site', JSON.stringify(site));
         ctx.waitUntil(mirror(env, site).catch(() => {}));
-        return out({ ok: true, site });
+        return out({ ok: true, site, warn });
       }
       return out({ error: 'Not found' }, 404);
     } catch (e) {
