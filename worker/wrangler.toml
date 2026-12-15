@@ -1,0 +1,19 @@
+name = "edutech-admin"
+main = "worker.js"
+compatibility_date = "2025-01-01"
+
+# 1) Paste your KV storage ID below (Cloudflare > Storage & Databases > KV > edutech > copy ID)
+[[kv_namespaces]]
+binding = "EQ"
+id = "PASTE_KV_ID_HERE"
+
+# 2) Edit these values
+[vars]
+ADMIN_EMAILS = "first@example.com,second@example.com"
+ALLOWED_ORIGINS = "https://edutechaquatechnicalservices.co.ke"
+MAIL_FROM = "EDUTECH SOLUTIONS LIMITED <security@edutechaquatechnicalservices.co.ke>"
+LOGO_URL = "https://edutechaquatechnicalservices.co.ke/media/logo.png"
+# Optional backup copy of your content in the repo (also add GITHUB_TOKEN as a Secret):
+# GITHUB_OWNER = "your-username"
+# GITHUB_REPO = "your-repo"
+# GITHUB_BRANCH = "main"
