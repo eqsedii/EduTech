@@ -87,5 +87,8 @@ function init(d){
  $$('.tilt').forEach(function(c){if(c.dataset.t)return;c.dataset.t=1;c.addEventListener('pointermove',function(e){if(e.pointerType==='touch')return;var b=c.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;c.style.transform='perspective(700px) rotateY('+x*8+'deg) rotateX('+-y*8+'deg) translateY(-4px)'});c.addEventListener('pointerleave',function(){c.style.transform=''})});
  applySettings()}
 
-fetch('data/site.json?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(init).catch(function(){});
+var API='PASTE_YOUR_SERVICE_ADDRESS_HERE';
+function viaFile(){return fetch('data/site.json?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()})}
+function viaLive(){if(!/^https:\/\//.test(API))return Promise.reject();return fetch(API.replace(/\/$/,'')+'/site',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()})}
+viaLive().catch(viaFile).then(init).catch(function(){});
 })();
