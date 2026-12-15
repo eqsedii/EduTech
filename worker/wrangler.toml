@@ -5,11 +5,11 @@ compatibility_date = "2025-01-01"
 # 1) Paste your KV storage ID below (Cloudflare > Storage & Databases > KV > edutech > copy ID)
 [[kv_namespaces]]
 binding = "EQ"
-id = "PASTE_KV_ID_HERE"
+id = "e5d323b7a31f41578812d11255f1c898"
 
 # 2) Edit these values
 [vars]
-ADMIN_EMAILS = "first@example.com,second@example.com"
+ADMIN_EMAILS = "arphaxad98@gmail.com,edutechaqua@gmail.com"
 ALLOWED_ORIGINS = "https://edutechaquatechnicalservices.co.ke"
 MAIL_FROM = "EDUTECH SOLUTIONS LIMITED <security@edutechaquatechnicalservices.co.ke>"
 LOGO_URL = "https://edutechaquatechnicalservices.co.ke/media/logo.png"
