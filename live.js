@@ -61,12 +61,12 @@ function applySettings(){
   else if(h===DEF.fb)h=ST.fb;
   else if(h===DEF.map)h=ST.map;
   if(h!==o)a.setAttribute('href',h)});
- $$('iframe[src*="maps.google.com"]').forEach(function(f){f.src='https://maps.google.com/maps?q='+encodeURIComponent(ST.addr)+'&z=16&output=embed'});
+ if(/^https:\/\/(www\.google\.com\/maps\/embed\?|maps\.google\.com\/maps\?)/.test(ST.mapEmbed))$$('iframe[title*="location map"]').forEach(function(f){if(f.src!==ST.mapEmbed)f.src=ST.mapEmbed});
  if(EQ.setWA)EQ.setWA(ST.wa)}
 
 function init(d){
  D=d;var s=d.settings||{};
- ST={wa:intl(s.whatsapp||DEF.wa),p1:s.phone1||DEF.p1,p2:s.phone2===undefined?DEF.p2:s.phone2,email:s.email||DEF.email,addr:s.address||DEF.addr,hours:s.hours||DEF.hours,fb:s.facebook||DEF.fb,map:s.mapLink||DEF.map};
+ ST={wa:intl(s.whatsapp||DEF.wa),p1:s.phone1||DEF.p1,p2:s.phone2===undefined?DEF.p2:s.phone2,email:s.email||DEF.email,addr:s.address||DEF.addr,hours:s.hours||DEF.hours,fb:s.facebook||DEF.fb,map:s.mapLink||DEF.map,mapEmbed:s.mapEmbed||''};
  var path=location.pathname.split('/').pop().replace(/\.html$/,'');
  // home
  var fg=$('#feat-grid');if(fg){fg.innerHTML=d.products.filter(function(p){return p.featured}).map(card).join('')}

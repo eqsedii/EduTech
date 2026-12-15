@@ -156,10 +156,11 @@ body{overflow-x:hidden}
 <label>Phone number 1<input type="text" id="s_phone1" inputmode="tel"><small>Shown on the site, e.g. 0790 279391</small></label>
 <label>Phone number 2 (optional)<input type="text" id="s_phone2" inputmode="tel"><small>Leave empty to hide it everywhere</small></label>
 <label>Email<input type="text" id="s_email"></label>
-<label>Address / location<input type="text" id="s_address"><small>Also used for the map on the contact page</small></label>
+<label>Address / location<input type="text" id="s_address"><small>Shown in the footer and contact page. The map pin on the Contact page does not change.</small></label>
 <label>Opening hours text<input type="text" id="s_hours"></label>
 <label>Facebook link<input type="url" id="s_facebook"></label>
-<label>Google Maps link<input type="url" id="s_mapLink"></label></div>
+<label>Google Maps link<input type="url" id="s_mapLink" placeholder="Paste your pinned Google Maps link"><small>Paste the pinned location link. The map on the Contact page follows it after you press Publish.</small></label>
+<label>Map embed code (optional)<input type="text" id="s_mapEmbedRaw" placeholder="Only if the map did not update"><small>In Google Maps: Share, Embed a map, copy the code and paste it here. It takes priority.</small></label></div>
 <div class="note">Changes apply on the live site after you press <b>Publish</b> (it goes live in seconds).</div></section>
 
 <section class="panel" id="t-publish"><h2>Publish</h2><p class="sub">Your edits are saved safely on this device. Press Publish to send them to your website. They go live within seconds.</p>
@@ -259,7 +260,7 @@ function slugify(s){return String(s).toLowerCase().replace(/&/g,'and').replace(/
 function uniq(base,arr){var s=base,n=2;while(arr.some(function(x){return x.slug===s}))s=base+'-'+n++;return s}
 
 /* ---------- settings ---------- */
-var SK=['whatsapp','phone1','phone2','email','address','hours','facebook','mapLink'];
+var SK=['whatsapp','phone1','phone2','email','address','hours','facebook','mapLink','mapEmbedRaw'];
 function fillSettings(){SK.forEach(function(k){$('#s_'+k).value=S.settings[k]==null?'':S.settings[k]})}
 SK.forEach(function(k){$('#s_'+k).addEventListener('input',function(){S.settings[k]=this.value.trim();save()})});
 
@@ -337,7 +338,7 @@ async function publish(){if(publishing||!S)return;publishing=true;var b1=$('#pub
  var n=S.products.filter(function(p){return /^data:/.test(p.image)}).length;
  out+=(n?'Uploading '+n+' photo'+(n>1?'s':'')+' and ':'')+'sending your changes...\n';log(out);fill.style.width='55%';
  try{var r=await call('/publish',{site:S},TOK);fill.style.width='100%';S=r.site;dirty=false;try{localStorage.removeItem(DK)}catch(e){}mark();renderP();stats();pubInfo();
-  out+='\nDone. Your website is updated and live now.';log(out);toast('\u2705 Live now');$('#pubB').textContent='\u2705 Published'}
+  out+='\nDone. Your website is updated and live now.';log(out);toast(r.warn?r.warn:'\u2705 Live now');$('#pubB').textContent='\u2705 Published'}
  catch(err){fill.style.width='0';if(err.status===401){toast('Session expired. Please sign in again.');setTimeout(signOut,1200)}out+='\nCould not publish: '+err.message+'\nYour changes are safe on this device. Try again.';log(out);save();toast('Publish failed')}
  setTimeout(function(){bar.classList.remove('on');fill.style.width='0';$('#pubB').textContent='\u26A1 Publish now'},2500);
  [b1,b2].forEach(function(b){b.disabled=false;b.classList.remove('busy')});publishing=false}
