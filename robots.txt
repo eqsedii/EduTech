@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 Disallow: /admin
-Sitemap: https://eqsedii.github.io/sitemap.xml
+Sitemap: https://edutechaquatechnicalservices.co.ke/sitemap.xml
